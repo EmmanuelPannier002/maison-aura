@@ -10,7 +10,16 @@
     <meta name="theme-color" content="#FAF6F1" />
     <link rel="icon" type="image/svg+xml" href="%BASE%favicon.svg" />
     <!-- Réserve dès le départ la hauteur de l'intro animée (voir src/styles/intro.css) -->
-    <script>if (!/[?&]intro=fixe/.test(location.search)) document.documentElement.classList.add('avec-intro');</script>
+    <script>
+      // Intro 3D ou version fixe ? Décidé avant l'affichage pour que rien ne bouge ensuite.
+      // (mêmes règles que versionIntro() dans src/js/intro.js)
+      (function (n, q) {
+        var f = (/[?&]intro=(\w+)/.exec(q) || [])[1];
+        var ok = f === '3d' || (f !== 'fixe' && f !== 'simple' && !matchMedia('(prefers-reduced-motion: reduce)').matches
+          && 'WebGL2RenderingContext' in window && (n.hardwareConcurrency || 8) > 2 && (n.deviceMemory || 8) > 2);
+        if (ok) document.documentElement.classList.add('avec-intro');
+      })(navigator, location.search);
+    </script>
 
     <!-- Partage sur les réseaux (Open Graph) -->
     <meta property="og:type" content="website" />
@@ -59,48 +68,39 @@
     </header>
 
     <main id="contenu">
-      <!-- ============ 1. INTRO « Pousser la porte » ============
-           Sans JavaScript : une simple photo de façade avec le titre.
-           Avec JavaScript : séquence pilotée par le défilement (src/js/intro.js). -->
-      <section class="intro" id="accueil" aria-labelledby="intro-titre">
+      <!-- ============ 1. INTRO « Le Seuil » ============
+           Toujours : la photo de façade dans une arche dorée, le titre et les boutons (affichage immédiat).
+           Si l'appareil le permet : une scène 3D prend le relais au défilement (src/js/intro.js). -->
+      <section class="intro" id="accueil" aria-labelledby="intro-titre" data-fond="clair">
         <div class="intro__scene">
-          <div class="intro__images">
-            <div class="intro__plan intro__plan--facade">
-              <div class="intro__image"><photo-maison nom="facade" sizes="100vw" prioritaire></photo-maison></div>
-            </div>
-            <div class="intro__plan intro__plan--accueil" aria-hidden="true">
-              <div class="intro__image"><photo-maison nom="accueil-boutique" sizes="100vw" decoratif></photo-maison></div>
-            </div>
-            <div class="intro__plan intro__plan--salon" aria-hidden="true">
-              <div class="intro__image"><photo-maison nom="interieur-miroirs" sizes="100vw" decoratif></photo-maison></div>
-            </div>
-            <!-- Lignes dorées tracées sur la vitre (coordonnées = pixels de la photo de façade) -->
-            <div class="intro__plan intro__plan--lignes" aria-hidden="true">
-              <div class="intro__image">
-                <svg class="intro__lignes" viewBox="0 0 1360 1020" preserveAspectRatio="none" focusable="false">
-                  <path pathLength="1" d="M 450 722 V 520 C 450 402, 590 386, 720 386 C 850 386, 990 402, 990 520 V 722" />
-                  <path pathLength="1" d="M 482 722 V 532 C 482 428, 600 414, 720 414 C 840 414, 958 428, 958 532 V 722" />
-                  <path pathLength="1" d="M 420 722 H 1020" />
-                  <path pathLength="1" d="M 720 452 l 5 15 l 15 5 l -15 5 l -5 15 l -5 -15 l -15 -5 l 15 -5 z" />
-                </svg>
-              </div>
-            </div>
-          </div>
-          <div class="intro__voile" aria-hidden="true"></div>
+          <!-- Lignes dorées, inspirées de celles des vitres du salon -->
+          <svg class="intro__lignes" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M -40 640 C 220 560, 380 760, 640 700 S 1020 470, 1500 560" />
+            <path pathLength="1" d="M -40 250 C 260 170, 420 330, 700 260 S 1120 80, 1500 150" />
+            <path pathLength="1" d="M 180 960 C 260 760, 120 600, 300 470 S 520 300, 470 -40" />
+            <path pathLength="1" d="M 1260 960 C 1180 780, 1360 640, 1250 470 S 1060 280, 1150 -40" />
+          </svg>
 
           <div class="intro__contenu">
             <p class="intro__surtitre">Salon de coiffure · Évrecy</p>
             <h1 id="intro-titre">Le salon qui sublime vos cheveux, pas un genre.</h1>
             <div class="intro__actions">
               <a class="bouton" data-lien="planity">Réserver</a>
-              <a class="bouton bouton--clair" href="#quiz">Quel soin pour moi ?</a>
+              <a class="bouton bouton--contour" href="#quiz">Quel soin pour moi ?</a>
             </div>
           </div>
 
-          <p class="intro__bienvenue" aria-hidden="true"><span>Bienvenue</span></p>
-          <span class="intro__fil" aria-hidden="true"></span>
+          <!-- L'arche : en 3D, la scène se cale exactement sur ce cadre -->
+          <div class="intro__arche">
+            <svg class="intro__cadre" viewBox="0 0 64 100" aria-hidden="true" focusable="false">
+              <path pathLength="1" d="M 0.5 100 V 32 A 31.5 31.5 0 0 1 63.5 32 V 100" />
+            </svg>
+            <div class="intro__photo"><photo-maison nom="facade" sizes="(min-width: 768px) 34vw, 62vw" prioritaire></photo-maison></div>
+          </div>
+
+          <p class="intro__bienvenue" aria-hidden="true">Bienvenue</p>
           <a class="intro__defiler" href="#manifeste">Faites défiler pour entrer</a>
-          <button class="intro__passer" type="button" hidden>Passer l’intro</button>
+          <button class="intro__passer" type="button" hidden>Passer<span class="intro__passer-suite"> l’intro</span></button>
         </div>
       </section>
 

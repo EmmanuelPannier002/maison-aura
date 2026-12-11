@@ -1,8 +1,11 @@
 // ==========================================================
-// Intro « Pousser la porte » : ce qu'on voit à chaque instant.
-// p va de 0 (haut de l'intro) à 1 (fin de l'intro).
-// Cette fonction pure sert aux deux versions : la simple (CSS/GSAP)
-// et la 3D (Three.js). Les deux restent donc parfaitement synchronisées.
+// Intro « Le Seuil » : ce qu'on voit à chaque instant du défilement.
+// p va de 0 (haut de l'intro) à 1 (fin de l'intro, la page reprend).
+// Fonction pure (testée) utilisée par la scène 3D (src/js/intro-seuil.js).
+//   Acte 1 (0)        : l'arche, la façade, le titre.
+//   Acte 2 (0 → 0,78) : on avance vers l'arche et on la franchit ;
+//                       façade → accueil → salon ; « Bienvenue » au-dessus de l'arche.
+//   Acte 3 (0,74 → 1) : les rubans se rejoignent en un seul fil doré qui descend au centre.
 // ==========================================================
 
 const borner = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
@@ -10,55 +13,31 @@ const borner = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
 // Avancement de 0 à 1 entre deux instants de la séquence
 export const rampe = (p, debut, fin) => borner((p - debut) / (fin - debut));
 
-// Courbes d'accélération (départ et arrivée en douceur)
-const doux = (t) => t * t * (3 - 2 * t);
-const accelere = (t) => t * t;
-const ralentit = (t) => 1 - (1 - t) * (1 - t);
+// Départ et arrivée en douceur
+export const doux = (t) => t * t * (3 - 2 * t);
 
-// Point vers lequel on « entre » dans chaque photo (en % de la photo)
-export const ORIGINES = {
-  facade: [53, 56], // le centre de la vitrine, sous l'enseigne
-  accueil: [42, 36], // le couloir au fond de l'accueil
-  salon: [45, 50],
+// Cadrage de chaque photo dans l'arche : zoom (1 = la photo remplit juste l'arche)
+// et point de la photo placé au centre de l'arche (en fraction de la photo).
+// La façade : la vitrine et son médaillon doré, sous l'enseigne (même réglage que intro.css).
+export const CADRAGES = {
+  facade: { zoom: 1.65, centre: [0.42, 0.69] },
+  'accueil-boutique': { zoom: 1.15, centre: [0.42, 0.5] },
+  'interieur-miroirs': { zoom: 1.15, centre: [0.47, 0.5] },
 };
 
-/**
- * @param {number} p avancement de 0 à 1
- * @param {{ zoom?: boolean }} options zoom: false pour « mouvement réduit » (fondus seulement)
- */
-export function etatIntro(p, { zoom = true } = {}) {
+export function etatSeuil(p) {
   p = borner(p);
-  const z = zoom ? 1 : 0;
-
-  const sortieFacade = rampe(p, 0.05, 0.4);
-  const entreeAccueil = rampe(p, 0.28, 0.42);
-  const sortieAccueil = rampe(p, 0.58, 0.82);
-  const entreeSalon = rampe(p, 0.7, 0.86);
-  const finSalon = rampe(p, 0.84, 1);
-
+  // 0 = façade, 1 = accueil, 2 = salon (les valeurs intermédiaires = fondu « doré »)
+  const photo = doux(rampe(p, 0.18, 0.32)) + doux(rampe(p, 0.38, 0.52));
   return {
-    images: {
-      facade: {
-        opacite: 1,
-        echelle: 1 + z * 0.9 * accelere(sortieFacade),
-        flou: z * rampe(p, 0.24, 0.4),
-      },
-      accueil: {
-        opacite: doux(entreeAccueil),
-        echelle: 1 + z * (0.2 * (1 - ralentit(entreeAccueil)) + 0.55 * accelere(sortieAccueil)),
-        flou: z * rampe(p, 0.7, 0.82),
-      },
-      salon: {
-        opacite: doux(entreeSalon),
-        echelle: 1 + z * (0.2 * (1 - ralentit(entreeSalon)) + 0.05 * finSalon),
-        flou: 0,
-      },
-    },
-    // Lignes dorées dessinées sur la vitre : elles suivent la façade puis s'effacent
-    lignes: 1 - doux(rampe(p, 0.2, 0.36)),
-    titre: 1 - doux(rampe(p, 0.02, 0.14)),
-    indice: 1 - rampe(p, 0, 0.05),
-    bienvenue: doux(rampe(p, 0.38, 0.47)) * (1 - doux(rampe(p, 0.62, 0.7))),
-    fil: doux(finSalon),
+    titre: 1 - rampe(p, 0.02, 0.14), // le titre et les boutons s'effacent dès qu'on avance
+    recul: doux(rampe(p, 0.03, 0.26)), // la caméra recule un peu et centre l'arche (place pour « Bienvenue »)
+    approche: doux(rampe(p, 0.28, 0.66)), // puis avance jusqu'au seuil…
+    franchir: doux(rampe(p, 0.64, 0.86)), // … et le franchit
+    photo,
+    photoOpacite: 1 - rampe(p, 0.58, 0.68), // la photo s'efface au moment de franchir l'arche
+    bienvenue: rampe(p, 0.14, 0.24) * (1 - rampe(p, 0.34, 0.42)),
+    convergence: doux(rampe(p, 0.6, 0.95)), // les rubans deviennent un seul fil
+    defiler: 1 - rampe(p, 0, 0.05),
   };
 }

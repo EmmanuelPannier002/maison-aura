@@ -11,7 +11,7 @@ const sansWebgl = () => {
   };
 };
 
-test('sans WebGL : la version simple reste, sans erreur', async ({ page }) => {
+test('sans WebGL : la version fixe s’affiche, sans erreur', async ({ page }) => {
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   await page.addInitScript(sansWebgl);
@@ -19,26 +19,29 @@ test('sans WebGL : la version simple reste, sans erreur', async ({ page }) => {
   await page.goto('/');
   await page.waitForTimeout(2500);
   const intro = page.locator('#accueil');
-  await expect(intro).toHaveAttribute('data-intro-mode', 'simple');
+  await expect(intro).toHaveAttribute('data-intro-mode', 'fixe');
   await expect(page.locator('.intro__toile')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveClass(/avec-intro/);
   expect(erreurs).toEqual([]);
 });
 
-test('sans WebGL mais 3D forcée (?intro=3d) : échec propre, version simple conservée', async ({ page }) => {
+test('sans WebGL mais 3D forcée (?intro=3d) : échec propre, retour à la version fixe', async ({ page }) => {
   await page.addInitScript(sansWebgl);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?intro=3d');
   await page.waitForTimeout(3000);
   await expect(page.locator('.intro__toile')).toHaveCount(0);
   await expect(page.locator('#accueil')).not.toHaveClass(/intro--3d/);
-  await expect(page.locator('.intro__plan--facade img')).toBeVisible();
+  await expect(page.locator('.intro__photo img')).toBeVisible();
+  await expect(page.locator('#accueil')).toHaveAttribute('data-intro-mode', 'fixe');
+  await expect(page.locator('html')).not.toHaveClass(/avec-intro/);
 });
 
 for (const [largeur, hauteur] of [[844, 390], [780, 360]]) {
   test(`téléphone en paysage ${largeur}×${hauteur} : le titre et les boutons tiennent à l’écran`, async ({ browser }) => {
     const contexte = await browser.newContext({ viewport: { width: largeur, height: hauteur }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
     const page = await contexte.newPage();
-    await page.goto('/?intro=simple');
+    await page.goto('/?intro=fixe');
     await page.waitForTimeout(2600);
     const enTete = await page.locator('.entete').boundingBox();
     const barre = await page.locator('.barre-mobile').boundingBox();
@@ -54,7 +57,7 @@ for (const [largeur, hauteur] of [[844, 390], [780, 360]]) {
 
 test('clavier : chaque élément atteint avec Tab est visible et bien entouré', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/?intro=simple');
+  await page.goto('/?intro=fixe');
   await page.waitForTimeout(2600);
   const problemes = [];
   for (let i = 0; i < 45; i++) {

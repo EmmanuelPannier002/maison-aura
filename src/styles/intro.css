@@ -1,135 +1,173 @@
 /* ==========================================================
-   1. Intro « Pousser la porte »
-   - Par défaut (sans JavaScript) : photo de façade fixe + titre.
-   - .intro--sequence (ajoutée par src/js/intro.js) : la section devient haute
-     et la scène reste collée à l'écran pendant qu'on fait défiler.
-   - .intro--3d : la couche Three.js a pris le relais des photos.
+   1. Intro « Le Seuil »
+   - Toujours (et c'est aussi le repli) : la photo de façade dans une arche dorée,
+     des lignes dorées, le titre et les boutons. Ordinateur : texte à gauche,
+     arche à droite. Téléphone : arche centrée, texte en dessous.
+   - html.avec-intro (décidé dans <head>, avant l'affichage) : la section devient
+     plus haute et la scène reste collée à l'écran pendant le défilement ;
+     la scène 3D (src/js/intro-seuil.js) se cale exactement sur l'arche.
+   - .intro--3d : la 3D a pris le relais de l'arche et des lignes.
+   - data-fond="clair" (ivoire → rose poudré) ou "sombre" (brun chaud → terracotta).
    ========================================================== */
 .intro {
+  /* ivoire en haut et en bas (raccord avec l'en-tête et la section suivante), rose poudré au milieu */
+  --intro-fond: linear-gradient(180deg, #faf6f1 0%, #f4e6e1 38%, #efdcd5 62%, #faf6f1 100%);
+  --intro-texte: var(--noir-doux);
+  --intro-surtitre: var(--terracotta-fonce);
+  --intro-ligne: rgb(198 161 91 / 0.55);
+  --intro-ombre: rgb(120 80 40 / 0.18);
+  --h-arche: clamp(190px, min(40svh, 100svh - 506px), 380px); /* le texte doit tenir en dessous */
+  --ratio-arche: 0.64; /* largeur / hauteur, comme les miroirs du salon */
   position: relative;
-  background: var(--noir-doux);
-  color: var(--ivoire);
+  color: var(--intro-texte);
+}
+
+.intro[data-fond='sombre'] {
+  --intro-fond: radial-gradient(ellipse 90% 70% at 65% 40%, #4a2b25 0%, #2c201d 55%, #1f1918 100%);
+  --intro-texte: var(--ivoire);
+  --intro-surtitre: var(--or-clair);
+  --intro-ligne: rgb(227 203 146 / 0.45);
+  --intro-ombre: rgb(0 0 0 / 0.45);
 }
 
 .intro__scene {
   position: relative;
   display: grid;
-  align-items: end;
-  min-height: calc(100svh - var(--hauteur-barre-mobile));
-  padding: calc(var(--hauteur-entete) + 2rem) 0 4.5rem;
+  grid-template-areas: 'arche' 'texte';
+  justify-items: center;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: 100svh;
+  padding: calc(var(--hauteur-entete) + 1rem) var(--espace-m) calc(var(--hauteur-barre-mobile) + 1.5rem);
   overflow: hidden;
   isolation: isolate;
+  background: var(--intro-fond); /* sur la scène (collée à l'écran) : le dégradé reste en place */
 }
 
-/* ---------- Les photos ---------- */
-.intro__images {
+/* ---------- Lignes dorées du décor ---------- */
+.intro__lignes {
   position: absolute;
   inset: 0;
   z-index: -2;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+.intro__lignes path {
+  fill: none;
+  stroke: var(--intro-ligne);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
-.intro__plan {
+/* ---------- L'arche ---------- */
+.intro__arche {
+  grid-area: arche;
+  position: relative;
+  height: var(--h-arche);
+  aspect-ratio: var(--ratio-arche);
+  filter: drop-shadow(0 18px 30px var(--intro-ombre));
+}
+
+.intro__cadre {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  container-type: size; /* les unités cqw/cqh ci-dessous = taille de ce cadre */
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.intro__cadre path {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 1;
 }
 
-/* L'image « couvre » son cadre comme object-fit: cover (cadrée à 50 % / 40 %),
-   mais en vraie boîte : les lignes dorées et le point de zoom restent ainsi
-   calés sur les pixels de la photo, quel que soit l'écran. */
-.intro__image {
-  --ratio: 1360 / 1020;
+.intro__photo {
   position: absolute;
-  left: 50%;
-  top: 40%;
-  width: max(100cqw, 100cqh * (var(--ratio)));
-  aspect-ratio: var(--ratio);
-  translate: -50% -40%;
-  transform-origin: var(--origine, 50% 50%);
+  inset: 1.6% 1.6% 0; /* juste à l'intérieur du liseré */
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  background: #d9c6bb;
+  container-type: size;
 }
-
-.intro__plan--facade .intro__image,
-.intro__plan--lignes .intro__image {
-  --origine: 53% 56%;
+/* Cadrage : la vitrine et son médaillon doré, sous l'enseigne.
+   Mêmes valeurs que CADRAGES.facade dans src/js/intro-etat.js (zoom 1,65, centre 42 % / 69 %) */
+.intro__photo picture {
+  position: absolute;
+  height: calc(100cqh * 1.65);
+  width: calc(100cqh * 1.65 * 1360 / 1020);
+  max-width: none;
+  left: calc(50cqw - 0.42 * 100cqh * 1.65 * 1360 / 1020);
+  top: calc(50cqh - 0.69 * 100cqh * 1.65);
 }
-.intro__plan--accueil .intro__image {
-  --origine: 42% 36%;
-}
-.intro__plan--salon .intro__image {
-  --ratio: 1268 / 1020;
-  --origine: 45% 50%;
-}
-
-.intro__image picture,
-.intro__image img {
+.intro__photo img {
   display: block;
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
 }
 
-/* Accueil et salon n'existent que dans la séquence */
-.intro__plan--accueil,
-.intro__plan--salon {
-  display: none;
-}
-
+/* La toile 3D (ajoutée par le JavaScript) couvre toute la scène */
 .intro__toile {
   position: absolute;
   inset: 0;
+  z-index: -1;
   width: 100%;
   height: 100%;
   display: block;
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
-
-/* ---------- Lignes dorées ---------- */
+.intro--3d .intro__toile {
+  opacity: 1;
+}
+.intro__arche,
 .intro__lignes {
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  overflow: visible;
+  transition: opacity 0.6s ease;
 }
-
-.intro__lignes path {
-  fill: none;
-  stroke: var(--or-clair);
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 6px rgb(227 203 146 / 0.55));
-}
-
-/* ---------- Voile de lisibilité ---------- */
-.intro__voile {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(to top, rgb(34 28 27 / 0.82) 0%, rgb(34 28 27 / 0.35) 45%, rgb(34 28 27 / 0.05) 75%),
-    linear-gradient(to bottom, rgb(34 28 27 / 0.25), transparent 25%);
+.intro--3d .intro__arche,
+.intro--3d .intro__lignes {
+  opacity: 0;
 }
 
 /* ---------- Textes ---------- */
 .intro__contenu {
-  width: min(100% - 2 * var(--espace-m), var(--largeur-max));
-  margin-inline: auto;
+  grid-area: texte;
+  position: relative;
+  width: 100%;
+  max-width: 34rem;
+}
+/* Voile très doux derrière le texte : les rubans 3D passent dessous sans gêner la lecture */
+.intro--3d .intro__contenu::before {
+  content: '';
+  position: absolute;
+  inset: -2.5rem -3rem;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgb(250 246 241 / 0.92), rgb(250 246 241 / 0.6) 60%, transparent);
+  pointer-events: none;
+}
+.intro[data-fond='sombre'].intro--3d .intro__contenu::before {
+  background: radial-gradient(closest-side, rgb(34 28 27 / 0.85), rgb(34 28 27 / 0.5) 60%, transparent);
 }
 
 .intro__surtitre {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
   font-size: var(--taille-petit);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--or-clair);
+  color: var(--intro-surtitre);
 }
 
 .intro h1 {
-  max-width: 14ch;
-  color: var(--ivoire);
-  font-size: clamp(2.4rem, 1.6rem + 4.2vw, 5.4rem);
+  max-width: 15ch;
+  margin: 0;
+  color: var(--intro-texte);
+  font-size: clamp(2rem, 1.4rem + 3.4vw, 4.6rem);
+  line-height: 1.08;
   text-wrap: balance;
 }
 
@@ -137,7 +175,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-top: var(--espace-m);
+  margin-top: 1.4rem;
+}
+.intro[data-fond='sombre'] .intro__actions .bouton--contour {
+  border-color: var(--creme);
+  color: var(--ivoire);
 }
 
 /* Téléphone : les deux boutons côte à côte dès 375 px, empilés en dessous */
@@ -152,74 +194,129 @@
     letter-spacing: 0.05em;
     white-space: nowrap;
   }
-  /* L'indication « Faites défiler » n'apparaît pas sur téléphone : on récupère sa place */
   .intro__defiler {
-    display: none !important;
+    display: none !important; /* pas d'indication « Faites défiler » sur téléphone */
   }
 }
-
+@media (max-width: 767px) and (orientation: portrait) {
+  .intro__contenu {
+    text-align: center;
+  }
+  .intro h1 {
+    margin-inline: auto;
+  }
+  .intro__actions {
+    justify-content: center;
+  }
+}
 @media (max-width: 374px) {
   .intro__actions {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+  }
+}
+
+/* Ordinateur, tablette en paysage, téléphone couché : texte à gauche, arche à droite */
+@media (min-width: 768px) and (min-aspect-ratio: 1/1), (max-height: 500px) and (orientation: landscape) {
+  .intro {
+    --h-arche: min(68svh, 640px);
+  }
+  .intro__scene {
+    grid-template-areas: 'texte arche';
+    grid-template-columns: minmax(0, 1fr) auto;
+    justify-items: start;
+    align-items: center;
+    column-gap: clamp(2rem, 6vw, 7rem);
+    padding-inline: max(var(--espace-m), (100% - var(--largeur-max)) / 2);
+    padding-bottom: calc(var(--hauteur-barre-mobile) + 5rem);
+  }
+  .intro__arche {
+    margin-right: clamp(0rem, 4vw, 4rem);
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .intro {
+    --h-arche: calc(100svh - var(--hauteur-entete) - var(--hauteur-barre-mobile) - 2rem);
+  }
+  .intro__scene {
+    padding-top: calc(var(--hauteur-entete) + 1rem);
+    padding-bottom: calc(var(--hauteur-barre-mobile) + 1rem);
+  }
+  .intro h1 {
+    max-width: 20ch;
+    font-size: clamp(1.35rem, 5vh + 0.5rem, 2.2rem);
+  }
+  .intro__surtitre {
+    margin-bottom: 0.3rem;
+  }
+  .intro__actions {
+    margin-top: 0.8rem;
+  }
+}
+
+/* Tablette en portrait : arche plus grande, texte centré */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .intro {
+    --h-arche: min(46svh, 560px);
+  }
+  .intro__contenu {
+    max-width: 40rem;
+    text-align: center;
+  }
+  .intro h1 {
+    margin-inline: auto;
+  }
+  .intro__actions {
+    justify-content: center;
+  }
+  .intro__defiler {
+    display: none;
   }
 }
 
 .intro__defiler {
   position: absolute;
   left: 50%;
-  bottom: 1rem;
+  bottom: 1.25rem;
   translate: -50% 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
   min-height: 44px;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--creme);
+  color: var(--intro-texte);
+  opacity: 0.6;
   white-space: nowrap;
 }
-
 .intro__defiler::after {
   content: '';
   width: 1px;
   height: 18px;
-  background: var(--or-clair);
+  background: var(--or);
 }
 
-/* « Bienvenue » et fil doré : seulement pendant la séquence */
+/* « Bienvenue » : seulement pendant la scène 3D, au-dessus de l'arche (zone unie) */
 .intro__bienvenue {
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  left: 0;
+  top: 0;
   margin: 0;
-  padding-top: var(--hauteur-entete);
   font-family: var(--police-signature);
-  font-size: clamp(3.6rem, 2rem + 8vw, 9rem);
-  line-height: 1;
-  color: var(--creme);
-  text-shadow: 0 2px 24px rgb(34 28 27 / 0.55);
-  background: radial-gradient(ellipse 60% 45% at 50% 55%, rgb(34 28 27 / 0.55), transparent 75%);
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 5.5rem);
+  line-height: 1.2;
+  color: var(--or);
+  white-space: nowrap;
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
+  will-change: transform, opacity;
 }
-
-.intro__fil {
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  bottom: 0;
-  width: 1.5px;
-  translate: -50% 0;
-  background: linear-gradient(to bottom, transparent, var(--or-clair) 25%, var(--or));
-  transform-origin: top;
-  transform: scaleY(0);
-  pointer-events: none;
+.intro[data-fond='sombre'] .intro__bienvenue {
+  color: var(--or-clair);
 }
 
 .intro__passer {
@@ -228,226 +325,91 @@
   right: var(--espace-m);
   min-height: 44px;
   padding: 0.5rem 1.1rem;
-  border: 1px solid rgb(227 203 146 / 0.7);
+  border: 1px solid var(--or);
   border-radius: 999px;
-  background: rgb(34 28 27 / 0.6);
-  color: var(--creme);
+  background: rgb(250 246 241 / 0.75);
+  color: var(--noir-doux);
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
+  backdrop-filter: blur(4px);
 }
-
+.intro[data-fond='sombre'] .intro__passer {
+  background: rgb(34 28 27 / 0.6);
+  color: var(--creme);
+}
+/* Téléphone : « Passer » seulement (la suite reste lue par les lecteurs d'écran), pour ne pas toucher l'arche */
+@media (max-width: 767px) {
+  .intro__passer {
+    top: calc(var(--hauteur-entete) + 0.5rem);
+    right: 0.6rem;
+    padding-inline: 0.9rem;
+  }
+  .intro__passer-suite {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
 .intro__passer:hover {
-  background: rgb(34 28 27 / 0.85);
+  background: var(--or);
+  color: var(--noir-doux);
 }
-
 .intro__passer:focus-visible {
-  outline: 2px solid var(--or-clair);
+  outline: 2px solid var(--or);
   outline-offset: 3px;
 }
 
-/* ---------- Apparition au chargement : les lignes se dessinent, puis le titre ---------- */
-@media (prefers-reduced-motion: no-preference) {
-  .intro__lignes path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: intro-tracer 1.5s cubic-bezier(0.6, 0, 0.3, 1) 0.2s forwards;
-  }
-  .intro__lignes path:nth-child(2) {
-    animation-delay: 0.4s;
-  }
-  .intro__lignes path:nth-child(3) {
-    animation-delay: 0.7s;
-    animation-duration: 0.9s;
-  }
-  .intro__lignes path:nth-child(4) {
-    animation-delay: 1.2s;
-    animation-duration: 0.6s;
-  }
-  .intro__contenu > * {
-    animation: intro-apparaitre 0.9s ease-out 1s both;
-  }
-  .intro__contenu > :nth-child(2) {
-    animation-delay: 1.15s;
-  }
-  .intro__contenu > :nth-child(3) {
-    animation-delay: 1.3s;
-  }
-  .intro__defiler {
-    animation: intro-apparaitre 0.9s ease-out 1.6s both;
-  }
-  .intro__defiler::after {
-    animation: intro-pulser 2.4s ease-in-out 2.5s infinite;
-    transform-origin: top;
-  }
-}
-
-@keyframes intro-tracer {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes intro-apparaitre {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-}
-
-@keyframes intro-pulser {
-  0%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(1.8);
-  }
-}
-
-/* ==========================================================
-   Mode séquence (JavaScript actif)
-   .avec-intro est posée sur <html> par une ligne de script dans <head>, AVANT le
-   premier affichage : l'intro a ainsi tout de suite sa hauteur définitive
-   (sinon la suite de la page serait poussée vers le bas au démarrage du JavaScript).
-   ========================================================== */
+/* ---------- Version 3D : la section s'allonge, la scène reste à l'écran ---------- */
 .avec-intro .intro {
-  height: 200svh;
+  height: calc(100svh + 110svh); /* ≈ 110 % d'écran de défilement sur téléphone */
 }
-
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .avec-intro .intro {
+    height: calc(100svh + 130svh); /* ≈ 130 % sur ordinateur */
+  }
+}
 .avec-intro .intro__scene {
   position: sticky;
   top: 0;
   height: 100svh;
   min-height: 0;
-  padding-bottom: calc(var(--hauteur-barre-mobile) + 4.5rem);
 }
 
-.intro--sequence .intro__plan--accueil,
-.intro--sequence .intro__plan--salon {
-  display: block;
-  opacity: 0;
+/* ---------- Apparition (moins d'une seconde et demie) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .intro__cadre path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: intro-trace 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards;
+  }
+  .intro__photo {
+    animation: intro-fondu 0.7s ease 0.6s backwards;
+  }
+  .intro__lignes path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: intro-trace 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+  }
+  .intro__contenu > * {
+    animation: intro-monte 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  .intro__contenu > :nth-child(1) { animation-delay: 0.35s; }
+  .intro__contenu > :nth-child(2) { animation-delay: 0.5s; }
+  .intro__contenu > :nth-child(3) { animation-delay: 0.7s; }
 }
 
-.intro--sequence .intro__plan {
-  will-change: opacity;
+@keyframes intro-trace {
+  to { stroke-dashoffset: 0; }
 }
-
-.intro--sequence .intro__image {
-  will-change: transform;
+@keyframes intro-fondu {
+  from { opacity: 0; }
 }
-
-.avec-intro .intro__defiler {
-  bottom: calc(var(--hauteur-barre-mobile) + 0.75rem);
-}
-
-/* La 3D a pris le relais : on masque les photos HTML (pas les lignes dorées) */
-.intro--3d .intro__plan--facade,
-.intro--3d .intro__plan--accueil,
-.intro--3d .intro__plan--salon {
-  visibility: hidden;
-}
-
-/* ==========================================================
-   Écran en portrait (téléphone, tablette) : la photo occupe le haut
-   sans couper l'enseigne, le texte s'installe dessous sur fond sombre
-   ========================================================== */
-@media (max-aspect-ratio: 1 / 1) {
-  .intro {
-    --hauteur-photo: min(100vw, 60svh);
-  }
-  .intro__images {
-    top: var(--hauteur-entete);
-    bottom: auto;
-    height: var(--hauteur-photo);
-  }
-  .intro__voile {
-    background: linear-gradient(
-      to bottom,
-      transparent calc(var(--hauteur-entete) + var(--hauteur-photo) * 0.45),
-      var(--noir-doux) calc(var(--hauteur-entete) + var(--hauteur-photo))
-    );
-  }
-  /* Le texte peut monter un peu sur le bas de la photo (fondu sombre) : même valeur
-     avec et sans séquence, pour que rien ne saute quand le JavaScript démarre */
-  .intro__scene {
-    padding-top: calc(var(--hauteur-entete) + var(--hauteur-photo) * 0.45);
-  }
-  .intro__bienvenue {
-    place-items: start center;
-    padding-top: calc(var(--hauteur-entete) + var(--hauteur-photo) + 1.5rem);
-    background: none;
-  }
-  .intro__fil {
-    top: calc(var(--hauteur-entete) + var(--hauteur-photo) + 0.5rem);
-  }
-}
-
-/* Téléphone en paysage : on réduit pour que tout tienne */
-@media (orientation: landscape) and (max-height: 500px) {
-  .intro__scene,
-  .avec-intro .intro__scene {
-    padding-top: calc(var(--hauteur-entete) + 1rem);
-    padding-bottom: calc(var(--hauteur-barre-mobile) + 1rem); /* au-dessus de la barre du bas */
-  }
-  .intro h1 {
-    font-size: clamp(1.8rem, 5vh + 1rem, 2.6rem);
-    max-width: 22ch;
-  }
-  .intro__actions {
-    margin-top: 1rem;
-  }
-  .intro__defiler {
-    display: none;
-  }
-  .intro__bienvenue {
-    font-size: clamp(2.8rem, 14vh, 5rem);
-  }
-  /* photo très présente en paysage : on assombrit le côté du texte pour la lisibilité */
-  .intro__voile {
-    background:
-      linear-gradient(to right, rgb(34 28 27 / 0.8), rgb(34 28 27 / 0.45) 55%, rgb(34 28 27 / 0.1)),
-      linear-gradient(to top, rgb(34 28 27 / 0.5), transparent 40%);
-  }
-}
-
-@media (min-width: 1024px) and (min-aspect-ratio: 1 / 1) {
-  .avec-intro .intro {
-    height: 250svh;
-  }
-  .intro__scene {
-    min-height: 100svh;
-    padding-bottom: 8rem; /* au moins 48 px entre les boutons et l'indication */
-  }
-  .avec-intro .intro__scene {
-    padding-bottom: 8rem;
-  }
-  .intro__defiler {
-    font-size: 0.7rem;
-    color: rgb(241 228 207 / 0.7); /* discrète (l'opacité est pilotée par le JavaScript) */
-  }
-  .intro h1 {
-    max-width: 19ch;
-    font-size: clamp(3rem, 1.5rem + 3vw, 4.6rem);
-  }
-  .intro__voile {
-    background:
-      linear-gradient(to top, rgb(34 28 27 / 0.85) 0%, rgb(34 28 27 / 0.45) 40%, transparent 65%),
-      linear-gradient(to right, rgb(34 28 27 / 0.45), transparent 60%);
-  }
-  .intro__passer {
-    top: auto;
-    bottom: 2rem;
-  }
-}
-
-/* Téléphone en portrait : pas d'indication « Faites défiler », on récupère sa place
-   (placé en fin de fichier pour passer après les règles du mode séquence) */
-@media (max-width: 767px) and (orientation: portrait) {
-  .intro__scene,
-  .avec-intro .intro__scene {
-    padding-bottom: calc(var(--hauteur-barre-mobile) + 2rem);
-  }
+@keyframes intro-monte {
+  from { opacity: 0; translate: 0 14px; }
 }

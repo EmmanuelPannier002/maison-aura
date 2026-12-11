@@ -19,7 +19,7 @@ const partTracee = (page) =>
 
 test('ordinateur : le fil doré se trace au fil du défilement', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/?intro=simple');
+  await page.goto('/?intro=fixe');
   await expect(page.locator('.fil-dore')).toHaveCount(1);
   expect(await page.locator('.fil-dore__trace').count()).toBeGreaterThan(3); // découpé en segments
   expect(await partTracee(page)).toBeLessThan(0.02);
@@ -35,7 +35,7 @@ test('ordinateur : le fil doré se trace au fil du défilement', async ({ page }
 
 test('téléphone : pas de fil, mais les ornements se dessinent', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/?intro=simple');
+  await page.goto('/?intro=fixe');
   await expect(page.locator('.fil-dore')).toHaveCount(0);
   await page.locator('#signatures .ornement').scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
@@ -45,7 +45,7 @@ test('téléphone : pas de fil, mais les ornements se dessinent', async ({ page 
 
 test('les contenus apparaissent bien (rien ne reste invisible)', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/?intro=simple');
+  await page.goto('/?intro=fixe');
   for (let f = 0; f <= 1; f += 0.1) {
     await versLeBas(page, f);
     await page.waitForTimeout(120);
@@ -61,7 +61,7 @@ test('mouvement réduit : tout est visible, le fil est tracé d’emblée', asyn
   const contexte = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
   const page = await contexte.newPage();
   await page.goto('/');
-  expect(await partTracee(page)).toBeGreaterThan(0.99);
+  await expect.poll(() => partTracee(page), { timeout: 5000 }).toBeGreaterThan(0.99);
   const caches = await page.$$eval('.pilier, .carte-arche, .etape, .section__tete > *', (els) =>
     els.filter((e) => getComputedStyle(e).opacity !== '1').length,
   );
@@ -71,6 +71,6 @@ test('mouvement réduit : tout est visible, le fil est tracé d’emblée', asyn
 
 test('petit ordinateur (1024 px) : pas de fil, les marges sont trop étroites', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
-  await page.goto('/?intro=simple');
+  await page.goto('/?intro=fixe');
   await expect(page.locator('.fil-dore')).toHaveCount(0);
 });
