@@ -14,7 +14,8 @@
     "predev": "npm run images",
     "prebuild": "npm run images",
     "test:debordement": "playwright test tests/overflow.spec.js",
-    "test:navigateur": "playwright test tests/quiz.spec.js tests/prestations.spec.js tests/overflow.spec.js"
+    "test:navigateur": "playwright test tests/quiz.spec.js tests/prestations.spec.js tests/overflow.spec.js tests/intro.spec.js",
+    "profondeurs": "node scripts/profondeurs.js"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

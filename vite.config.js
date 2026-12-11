@@ -33,7 +33,7 @@ function ficheGoogle(url) {
   };
 }
 
-// <photo-maison nom="facade" sizes="100vw" classe="…" prioritaire> devient une vraie balise <picture>
+// <photo-maison nom="facade" sizes="100vw" classe="…" prioritaire decoratif> devient une vraie balise <picture>
 // avec les versions AVIF + WebP de la photo (le navigateur choisit la plus adaptée).
 function balisePicture(attributs, base) {
   const lire = (nom) => attributs.match(new RegExp(`${nom}="([^"]*)"`))?.[1];
@@ -43,11 +43,13 @@ function balisePicture(attributs, base) {
   const sizes = lire('sizes') ?? '100vw';
   const classe = lire('classe');
   const prioritaire = /\bprioritaire\b/.test(attributs);
+  // « decoratif » : photo d'ambiance déjà décrite ailleurs → texte alternatif vide
+  const alt = /\bdecoratif\b/.test(attributs) ? '' : image.alt;
   const chargement = prioritaire ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
   return `<picture${classe ? ` class="${classe}"` : ''}>`
     + `<source type="image/avif" srcset="${srcset(nom, 'avif', base)}" sizes="${sizes}" />`
     + `<source type="image/webp" srcset="${srcset(nom, 'webp', base)}" sizes="${sizes}" />`
-    + `<img src="${base}images/${nom}.webp" alt="${image.alt}" width="${image.largeur}" height="${image.hauteur}" ${chargement} />`
+    + `<img src="${base}images/${nom}.webp" alt="${alt}" width="${image.largeur}" height="${image.hauteur}" ${chargement} />`
     + `</picture>`;
 }
 

@@ -12,7 +12,7 @@ for (const largeur of LARGEURS) {
       innerWidth: window.innerWidth,
       // Les éléments qui dépassent à droite (pour savoir quoi corriger)
       coupables: [...document.querySelectorAll('body *')]
-        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest('.signatures__liste, .avis__liste, .pilules'))
+        .filter((el) => el.getBoundingClientRect().right > window.innerWidth + 1 && !el.closest('.signatures__liste, .avis__liste, .pilules, .intro__plan'))
         .slice(0, 5)
         .map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')}`),
     }));

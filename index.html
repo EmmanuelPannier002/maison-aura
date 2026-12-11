@@ -55,19 +55,49 @@
     </header>
 
     <main id="contenu">
-      <!-- ============ 1. INTRO (version fixe ; l'effet 3D arrive à l'étape 5) ============ -->
+      <!-- ============ 1. INTRO « Pousser la porte » ============
+           Sans JavaScript : une simple photo de façade avec le titre.
+           Avec JavaScript : séquence pilotée par le défilement (src/js/intro.js). -->
       <section class="intro" id="accueil" aria-labelledby="intro-titre">
-        <photo-maison nom="facade" sizes="100vw" classe="intro__photo" prioritaire></photo-maison>
-        <div class="intro__voile" aria-hidden="true"></div>
-        <div class="intro__contenu">
-          <p class="intro__surtitre">Salon de coiffure · Évrecy</p>
-          <h1 id="intro-titre">Le salon qui sublime vos cheveux, pas un genre.</h1>
-          <div class="intro__actions">
-            <a class="bouton" data-lien="planity">Réserver</a>
-            <a class="bouton bouton--clair" href="#quiz">Quel soin pour moi ?</a>
+        <div class="intro__scene">
+          <div class="intro__images">
+            <div class="intro__plan intro__plan--facade">
+              <div class="intro__image"><photo-maison nom="facade" sizes="100vw" prioritaire></photo-maison></div>
+            </div>
+            <div class="intro__plan intro__plan--accueil" aria-hidden="true">
+              <div class="intro__image"><photo-maison nom="accueil-boutique" sizes="100vw" decoratif></photo-maison></div>
+            </div>
+            <div class="intro__plan intro__plan--salon" aria-hidden="true">
+              <div class="intro__image"><photo-maison nom="interieur-miroirs" sizes="100vw" decoratif></photo-maison></div>
+            </div>
+            <!-- Lignes dorées tracées sur la vitre (coordonnées = pixels de la photo de façade) -->
+            <div class="intro__plan intro__plan--lignes" aria-hidden="true">
+              <div class="intro__image">
+                <svg class="intro__lignes" viewBox="0 0 1360 1020" preserveAspectRatio="none" focusable="false">
+                  <path pathLength="1" d="M 450 722 V 520 C 450 402, 590 386, 720 386 C 850 386, 990 402, 990 520 V 722" />
+                  <path pathLength="1" d="M 482 722 V 532 C 482 428, 600 414, 720 414 C 840 414, 958 428, 958 532 V 722" />
+                  <path pathLength="1" d="M 420 722 H 1020" />
+                  <path pathLength="1" d="M 720 452 l 5 15 l 15 5 l -15 5 l -5 15 l -5 -15 l -15 -5 l 15 -5 z" />
+                </svg>
+              </div>
+            </div>
           </div>
+          <div class="intro__voile" aria-hidden="true"></div>
+
+          <div class="intro__contenu">
+            <p class="intro__surtitre">Salon de coiffure · Évrecy</p>
+            <h1 id="intro-titre">Le salon qui sublime vos cheveux, pas un genre.</h1>
+            <div class="intro__actions">
+              <a class="bouton" data-lien="planity">Réserver</a>
+              <a class="bouton bouton--clair" href="#quiz">Quel soin pour moi ?</a>
+            </div>
+          </div>
+
+          <p class="intro__bienvenue" aria-hidden="true"><span>Bienvenue</span></p>
+          <span class="intro__fil" aria-hidden="true"></span>
+          <a class="intro__defiler" href="#manifeste">Faites défiler pour entrer</a>
+          <button class="intro__passer" type="button" hidden>Passer l’intro</button>
         </div>
-        <a class="intro__defiler" href="#manifeste">Faites défiler pour entrer</a>
       </section>
 
       <!-- ============ 2. MANIFESTE ============ -->

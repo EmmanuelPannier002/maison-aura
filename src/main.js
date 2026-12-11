@@ -31,12 +31,14 @@ import { activerMenu } from './js/menu.js';
 import { afficherPrestations, appliquerFiltre, filtrePourFamille } from './js/prestations.js';
 import { afficherHoraires } from './js/horaires.js';
 import { activerQuiz } from './js/quiz.js';
+import { activerIntro } from './js/intro.js';
 
 remplirContenus();
 afficherPrestations(document.querySelector('#liste-prestations'));
 afficherHoraires(document.querySelector('#liste-horaires'));
 activerMenu();
 activerQuiz(document.querySelector('#quiz-cadre'));
+activerIntro(document.querySelector('#accueil'));
 
 // Liens « Découvrir » et « Voir les tarifs » : ils règlent les filtres avant d'arriver à la carte
 document.addEventListener('click', (e) => {

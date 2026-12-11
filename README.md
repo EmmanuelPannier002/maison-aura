@@ -59,6 +59,13 @@ npm run test:navigateur
 ```
 Teste le questionnaire dans un vrai navigateur (souris, clavier, téléphone) et le débordement.
 
+## L'intro « Pousser la porte »
+
+- Deux versions : une **simple** (zoom et fondu, `src/js/intro-fallback.js`), qui marche partout, et une **3D** (`src/js/intro-3d.js`, Three.js), chargée en plus sur les appareils assez puissants.
+- Ce que l'on voit à chaque instant est décrit dans un seul fichier : `src/js/intro-etat.js`.
+- Pour forcer une version pendant une démo, ajoutez à l'adresse : `?intro=3d`, `?intro=simple` ou `?intro=fixe` (photo seule).
+- Les cartes de profondeur (`public/images/*-depth.webp`) sont approximatives. Pour les refaire : `npm run profondeurs`. Pour couper l'effet de relief : `PARALLAXE = 0` dans `src/js/intro-3d.js`.
+
 ## Photos
 
 Les photos d'origine sont dans `public/images/`. Pour en ajouter une : la déposer dans ce dossier, puis la déclarer dans `src/data/images.js` (taille + texte alternatif). Les versions allégées sont fabriquées automatiquement au lancement.
