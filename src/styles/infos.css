@@ -51,8 +51,61 @@
 .horaires__ligne dt { font-weight: 500; }
 .horaires__ligne dd { margin: 0; }
 
+.horaires__statut {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  background: var(--rose-poudre);
+  font-size: var(--taille-petit);
+  font-weight: 500;
+  color: var(--texte);
+}
+
+/* Pastille : grise si fermé, verte si ouvert */
+.horaires__statut::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--texte-doux);
+}
+
+.horaires__statut.est-ouvert {
+  background: #E4EEDF;
+  color: #2F5130;
+}
+
+.horaires__statut.est-ouvert::before {
+  background: #3E7A3F;
+}
+
 .horaires__statut:empty {
   display: none;
+}
+
+.horaires__ligne.est-aujourdhui {
+  background: var(--creme);
+  border-radius: 8px;
+}
+
+.horaires__ligne.est-aujourdhui dt,
+.horaires__ligne.est-aujourdhui dd {
+  font-weight: 600;
+  color: var(--noir-doux);
+}
+
+.horaires__badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--terracotta-fonce);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 500;
+  vertical-align: 0.1em;
 }
 
 .infos__photo {

@@ -28,7 +28,7 @@ import './styles/pied.css';
 
 import { remplirContenus } from './js/contenu.js';
 import { activerMenu } from './js/menu.js';
-import { afficherPrestations } from './js/prestations.js';
+import { afficherPrestations, appliquerFiltre, filtrePourFamille } from './js/prestations.js';
 import { afficherHoraires } from './js/horaires.js';
 import { activerQuiz } from './js/quiz.js';
 
@@ -37,3 +37,13 @@ afficherPrestations(document.querySelector('#liste-prestations'));
 afficherHoraires(document.querySelector('#liste-horaires'));
 activerMenu();
 activerQuiz(document.querySelector('#quiz-cadre'));
+
+// Liens « Découvrir » et « Voir les tarifs » : ils règlent les filtres avant d'arriver à la carte
+document.addEventListener('click', (e) => {
+  const lien = e.target.closest('[data-filtre-famille], [data-filtre-texture]');
+  if (!lien) return;
+  appliquerFiltre({
+    famille: lien.dataset.filtreFamille ? filtrePourFamille(lien.dataset.filtreFamille) : 'toutes',
+    texture: lien.dataset.filtreTexture ?? 'toutes',
+  });
+});

@@ -5,12 +5,6 @@
   background: linear-gradient(var(--ivoire), var(--creme));
 }
 
-#liste-prestations {
-  max-width: 860px;
-  margin-inline: auto;
-  border-top: 1px solid var(--or-clair);
-}
-
 .famille {
   border-bottom: 1px solid var(--or-clair);
 }
@@ -132,4 +126,165 @@
     align-items: center;
     gap: 1.5rem;
   }
+}
+
+/* --- Filtres --- */
+.filtres {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  margin: 0 auto 1rem;
+}
+
+.filtres__groupe {
+  width: 100%;
+}
+
+.filtres__groupe--texture {
+  width: 100%;
+  max-width: 860px;
+  margin-inline: auto;
+}
+
+.filtres__groupe {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filtres__groupe legend {
+  margin-bottom: 0.5rem;
+  font-size: var(--taille-petit);
+  font-weight: 500;
+  color: var(--texte-doux);
+}
+
+/* Pilules : défilent à l'horizontale sur téléphone, passent à la ligne sur ordinateur */
+.pilules {
+  display: flex;
+  gap: 0.5rem;
+  margin-inline: calc(-1 * var(--espace-m));
+  padding: 0.25rem var(--espace-m) 0.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.pilules::-webkit-scrollbar {
+  display: none;
+}
+
+.pilule,
+.segment {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+/* Le vrai bouton radio reste accessible (clavier, lecteur d'écran) mais invisible */
+.pilule input,
+.segment input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.pilule span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--or-clair);
+  border-radius: 999px;
+  background: var(--ivoire);
+  font-size: var(--taille-petit);
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.pilule input:checked + span {
+  background: var(--noir-doux);
+  border-color: var(--noir-doux);
+  color: var(--ivoire);
+}
+
+.pilule input:focus-visible + span,
+.segment input:focus-visible + span {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.pilule:hover input:not(:checked) + span {
+  border-color: var(--or);
+}
+
+@media (min-width: 768px) {
+  .pilules {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+  .filtres__groupe--texture legend {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Sélecteur de texture : 2 × 2 sur téléphone, en ligne ensuite */
+.segments {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  background: var(--creme);
+  border-radius: 1.5rem;
+}
+
+.segment span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: var(--taille-petit);
+  text-align: center;
+  line-height: 1.2;
+  transition: background 0.3s, color 0.3s;
+}
+
+.segment input:checked + span {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+@media (min-width: 600px) {
+  .segments {
+    grid-template-columns: repeat(4, 1fr);
+    border-radius: 999px;
+  }
+}
+
+.filtres__compte {
+  max-width: 860px;
+  margin: 0 auto 0.5rem;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+}
+
+.familles {
+  max-width: 860px;
+  margin-inline: auto;
+  border-top: 1px solid var(--or-clair);
+}
+
+.familles__vide {
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--texte-doux);
 }
