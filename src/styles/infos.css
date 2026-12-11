@@ -1,0 +1,110 @@
+/* ==========================================================
+   11. Infos pratiques + 12. Notre autre salon
+   ========================================================== */
+.infos__grille {
+  display: grid;
+  gap: var(--espace-m);
+}
+
+.infos__bloc h3 {
+  font-size: 1.6rem;
+}
+
+.infos address {
+  font-style: normal;
+  line-height: 2;
+}
+
+.infos address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--terracotta-fonce);
+}
+
+.infos__itineraire {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.infos__voisines {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--texte-doux);
+}
+
+.horaires {
+  margin: 0;
+}
+
+.horaires__ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgb(198 161 91 / 0.35);
+}
+
+.horaires__ligne dt { font-weight: 500; }
+.horaires__ligne dd { margin: 0; }
+
+.horaires__statut:empty {
+  display: none;
+}
+
+.infos__photo {
+  width: min(100%, 380px);
+  aspect-ratio: 4 / 5;
+  margin-inline: auto;
+}
+
+.infos__photo picture {
+  display: block;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .infos__grille {
+    grid-template-columns: 1fr 1fr;
+  }
+  .infos__photo {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 9;
+    width: min(100%, 700px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .infos__grille {
+    grid-template-columns: 1fr 1fr 0.9fr;
+    align-items: start;
+  }
+  .infos__photo {
+    grid-column: auto;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* Notre autre salon */
+.autre-salon {
+  padding-top: 0;
+}
+
+.autre-salon__cadre {
+  max-width: 40rem;
+  padding: var(--espace-m);
+  border: 1px solid var(--or-clair);
+  border-radius: var(--rayon);
+  text-align: center;
+}
+
+.autre-salon h2 {
+  font-size: var(--taille-h3);
+}
+
+.autre-salon a:not(.bouton) {
+  color: var(--terracotta-fonce);
+}

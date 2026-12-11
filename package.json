@@ -9,7 +9,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "screenshots": "playwright test"
+    "screenshots": "playwright test tests/screenshots.spec.js",
+    "images": "node scripts/images.js",
+    "predev": "npm run images",
+    "prebuild": "npm run images",
+    "test:debordement": "playwright test tests/overflow.spec.js"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",

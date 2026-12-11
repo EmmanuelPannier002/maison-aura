@@ -1,0 +1,38 @@
+/* ==========================================================
+   6. Toutes les textures
+   ========================================================== */
+.textures__grille {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.texture {
+  padding: var(--espace-m);
+  border: 1px solid var(--or-clair);
+  border-radius: var(--rayon-arche);
+  background: var(--ivoire);
+  text-align: center;
+}
+
+.texture__motif {
+  width: 96px;
+  height: 32px;
+  margin: 0.5rem auto 1rem;
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.texture p {
+  color: var(--texte-doux);
+}
+
+@media (min-width: 768px) {
+  .textures__grille {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .texture {
+    padding-top: var(--espace-l);
+  }
+}

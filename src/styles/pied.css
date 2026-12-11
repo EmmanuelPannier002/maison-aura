@@ -1,0 +1,50 @@
+/* ==========================================================
+   13. Pied de page
+   ========================================================== */
+.pied {
+  /* en bas : place pour la barre « Réserver / Appeler » fixée sur mobile */
+  padding-block: var(--espace-l) calc(var(--espace-m) + var(--hauteur-barre-mobile));
+  background: var(--noir-doux);
+  color: var(--creme);
+}
+
+.pied__grille {
+  display: grid;
+  gap: var(--espace-m);
+  justify-items: center;
+  text-align: center;
+}
+
+.wordmark--clair {
+  color: var(--ivoire);
+}
+
+.wordmark--clair .wordmark__signature {
+  color: var(--or-clair);
+}
+
+.pied__liens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pied__liens a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.5rem;
+  font-size: var(--taille-petit);
+  color: var(--creme);
+  text-underline-offset: 0.25em;
+}
+
+.pied__credit {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgb(241 228 207 / 0.75);
+}

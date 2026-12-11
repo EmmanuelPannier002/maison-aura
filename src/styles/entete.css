@@ -1,0 +1,184 @@
+/* ==========================================================
+   0. En-tête fixe + menu burger + barre mobile du bas
+   ========================================================== */
+.entete {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  background: rgb(250 246 241 / 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgb(198 161 91 / 0.35);
+}
+
+.entete__barre {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--hauteur-entete);
+  width: min(100% - 2rem, 1320px);
+  margin-inline: auto;
+}
+
+.entete .wordmark {
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.entete .wordmark__nom {
+  font-size: 1.15rem;
+}
+
+/* --- Menu : plein écran sur téléphone/tablette --- */
+.nav {
+  display: none;
+}
+
+.entete.est-ouvert .nav {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  height: 100dvh;
+  padding: calc(var(--hauteur-entete) + 1rem) 1.5rem calc(2rem + env(safe-area-inset-bottom));
+  background: var(--ivoire);
+}
+
+.nav__liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+.nav__liste a {
+  display: block;
+  padding: 0.5rem 1rem;
+  font-family: var(--police-titre);
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  color: var(--noir-doux);
+  text-decoration: none;
+}
+
+body.menu-ouvert {
+  overflow: hidden;
+}
+
+/* Bouton Réserver de l'en-tête : caché sur petit téléphone (la barre du bas suffit) */
+.entete__reserver {
+  display: none;
+  padding-inline: 1.2em;
+}
+
+@media (min-width: 600px) {
+  .entete__reserver {
+    display: inline-flex;
+  }
+}
+
+/* --- Bouton burger --- */
+.burger {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--zone-tactile);
+  height: var(--zone-tactile);
+  margin-right: -0.5rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.burger__traits,
+.burger__traits::before,
+.burger__traits::after {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--noir-doux);
+  transition: transform 0.3s var(--easing-doux), background 0.3s;
+}
+
+.burger__traits {
+  position: relative;
+}
+
+.burger__traits::before,
+.burger__traits::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.burger__traits::before { top: -7px; }
+.burger__traits::after { top: 7px; }
+
+.est-ouvert .burger__traits { background: transparent; }
+.est-ouvert .burger__traits::before { transform: translateY(7px) rotate(45deg); }
+.est-ouvert .burger__traits::after { transform: translateY(-7px) rotate(-45deg); }
+
+/* --- Ordinateur : menu en ligne, pas de burger --- */
+@media (min-width: 1024px) {
+  .burger,
+  .nav__reserver-mobile {
+    display: none;
+  }
+
+  .nav,
+  .entete.est-ouvert .nav {
+    display: block;
+    position: static;
+    height: auto;
+    padding: 0;
+    background: none;
+  }
+
+  .nav__liste {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .nav__liste a {
+    padding: 0.75rem 0.9rem;
+    font-family: var(--police-texte);
+    font-size: var(--taille-petit);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .nav__liste a:hover {
+    color: var(--terracotta-fonce);
+  }
+
+  .entete .wordmark__nom {
+    font-size: 1.35rem;
+  }
+}
+
+/* --- Barre fixe du bas (téléphone/tablette) --- */
+.barre-mobile {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: rgb(250 246 241 / 0.96);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgb(198 161 91 / 0.35);
+}
+
+.barre-mobile .bouton--contour {
+  background: var(--ivoire);
+}
+
+@media (min-width: 1024px) {
+  .barre-mobile {
+    display: none;
+  }
+}

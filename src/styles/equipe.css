@@ -1,0 +1,57 @@
+/* ==========================================================
+   8. L'équipe
+   ========================================================== */
+.equipe__liste {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.membre {
+  text-align: center;
+}
+
+.membre__photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--rayon-arche);
+  margin-bottom: 0.75rem;
+}
+
+.membre__photo.photo-a-venir span {
+  font-size: 1rem;
+}
+
+.membre__prenom {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.membre__role {
+  margin: 0;
+  font-size: var(--taille-petit);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-fonce);
+}
+
+/* Caëcilie (fondatrice) en premier, plus grande sur téléphone */
+.membre:first-child {
+  grid-column: 1 / -1;
+  width: min(100%, 190px);
+  justify-self: center;
+}
+
+@media (min-width: 768px) {
+  .equipe__liste {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .membre:first-child {
+    grid-column: auto;
+    width: 100%;
+  }
+}

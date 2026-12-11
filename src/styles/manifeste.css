@@ -1,0 +1,41 @@
+/* ==========================================================
+   2. Manifeste « Beauté Pure »
+   ========================================================== */
+.piliers {
+  display: grid;
+  gap: var(--espace-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pilier {
+  text-align: center;
+  padding: var(--espace-s);
+}
+
+.pilier p {
+  color: var(--texte-doux);
+  max-width: 32ch;
+  margin-inline: auto;
+}
+
+.pilier__icone {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 1rem;
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+  .piliers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pilier + .pilier {
+    border-left: 1px solid rgb(198 161 91 / 0.4);
+  }
+}

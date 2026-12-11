@@ -49,3 +49,16 @@
     --duree: 0.01s;
   }
 }
+
+:root {
+  --hauteur-entete: 64px;
+  --hauteur-barre-mobile: calc(72px + env(safe-area-inset-bottom));
+  --ombre-douce: 0 18px 40px -24px rgb(34 28 27 / 0.35);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hauteur-entete: 84px;
+    --hauteur-barre-mobile: 0px;
+  }
+}

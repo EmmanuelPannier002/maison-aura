@@ -1,0 +1,175 @@
+/* ==========================================================
+   5. Univers Head Spa « Recharger »
+   ========================================================== */
+.head-spa {
+  background: var(--rose-poudre);
+}
+
+.head-spa__grille {
+  display: grid;
+  gap: var(--espace-m);
+  align-items: center;
+}
+
+.head-spa__intro {
+  font-size: 1.1rem;
+  max-width: 38rem;
+}
+
+.head-spa__photo {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.head-spa__photo picture {
+  display: block;
+  height: 100%;
+}
+
+/* Déroulé en 4 étapes */
+.etapes {
+  display: grid;
+  gap: 1.25rem;
+  margin: var(--espace-l) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etape {
+  position: relative;
+  padding: 1.25rem 1.25rem 1.25rem 4.5rem;
+  background: rgb(250 246 241 / 0.6);
+  border-radius: var(--rayon);
+}
+
+.etape h3 {
+  font-size: 1.35rem;
+  margin-bottom: 0.25rem;
+}
+
+.etape p {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.etape__numero {
+  position: absolute;
+  left: 1.25rem;
+  top: 1.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--or);
+  border-radius: 50%;
+  font-family: var(--police-titre);
+  font-size: 1.2rem;
+  color: var(--noir-doux);
+}
+
+/* Tarifs en onglets */
+.head-spa__tarifs {
+  max-width: 720px;
+  margin-inline: auto;
+  padding: var(--espace-m);
+  background: var(--ivoire);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre-douce);
+}
+
+.head-spa__tarifs h3 {
+  text-align: center;
+}
+
+.onglets {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  background: var(--creme);
+  border-radius: 999px;
+}
+
+.onglet {
+  flex: 1;
+  min-height: 44px;
+  padding: 0.5rem 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 500 0.875rem / 1.2 var(--police-texte);
+  color: var(--texte);
+  cursor: pointer;
+}
+
+.onglet[aria-selected='true'] {
+  background: var(--noir-doux);
+  color: var(--ivoire);
+}
+
+.tarifs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarif {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'nom prix' 'duree prix';
+  column-gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgb(198 161 91 / 0.35);
+}
+
+.tarif__nom { grid-area: nom; font-weight: 500; }
+.tarif__duree { grid-area: duree; font-size: var(--taille-petit); color: var(--texte-doux); }
+.tarif__prix {
+  grid-area: prix;
+  align-self: center;
+  font-family: var(--police-titre);
+  font-size: 1.35rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.head-spa__supplement {
+  margin: 1rem 0 1.25rem;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+}
+
+.head-spa__tarifs .bouton {
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .etapes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tarif {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: 'nom duree prix';
+    align-items: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .head-spa__photo {
+    aspect-ratio: 4 / 5;
+  }
+  .head-spa__grille {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .etapes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .etape {
+    padding: 4rem 1.25rem 1.5rem;
+  }
+  .etape__numero {
+    top: 1.25rem;
+  }
+}

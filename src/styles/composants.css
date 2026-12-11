@@ -1,0 +1,130 @@
+/* ==========================================================
+   Composants réutilisés dans plusieurs sections.
+   ========================================================== */
+
+/* Lien « Aller au contenu » (visible seulement au clavier) */
+.lien-evitement {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--noir-doux);
+  color: var(--ivoire);
+}
+.lien-evitement:focus {
+  top: 1rem;
+}
+
+/* Sections */
+.section {
+  padding-block: var(--espace-l);
+}
+
+.section__tete {
+  text-align: center;
+  max-width: 46rem;
+  margin: 0 auto var(--espace-m);
+}
+
+.section__chapo {
+  margin-top: var(--espace-s);
+  color: var(--texte-doux);
+}
+
+.surtitre {
+  margin: 0 0 0.5rem;
+  font-size: var(--taille-petit);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta-fonce);
+}
+
+/* Ligne dorée ondulante (rappel des vitres du salon) */
+.ornement {
+  width: 160px;
+  height: 18px;
+  margin: 0.25rem auto 0;
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.ornement--gauche {
+  margin-left: 0;
+}
+
+/* Cadre en arche (miroirs du salon) */
+.cadre-arche {
+  border-radius: var(--rayon-arche);
+  overflow: hidden;
+  box-shadow: var(--ombre-douce);
+  outline: 1px solid var(--or-clair);
+  outline-offset: 6px;
+}
+.cadre-arche img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Photo à venir : aplat rose poudré + ligne dorée */
+.photo-a-venir {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cpath d='M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12' fill='none' stroke='%23C6A15B' stroke-width='1.5'/%3E%3C/svg%3E")
+      center 60% / 60% auto no-repeat,
+    var(--rose-poudre);
+}
+.photo-a-venir span {
+  margin-top: -3rem;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--texte-doux);
+}
+
+/* Boutons sur fond photo */
+.bouton--clair {
+  background: rgb(250 246 241 / 0.12);
+  border-color: var(--creme);
+  color: var(--ivoire);
+  backdrop-filter: blur(4px);
+}
+.bouton--clair:hover {
+  background: var(--ivoire);
+  color: var(--noir-doux);
+}
+
+/* Lien texte avec flèche */
+.lien-fleche {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--terracotta-fonce);
+  text-decoration: underline;
+  text-decoration-color: var(--or);
+  text-underline-offset: 0.3em;
+}
+.lien-fleche::after {
+  content: '→';
+}
+
+/* Page simple (mentions légales) */
+.page-simple {
+  max-width: 46rem;
+  padding-block: var(--espace-m) var(--espace-l);
+}
+.page-simple h1 {
+  margin-top: var(--espace-m);
+  font-size: var(--taille-h2);
+}
+.page-simple h2 {
+  margin-top: var(--espace-m);
+  font-size: var(--taille-h3);
+}

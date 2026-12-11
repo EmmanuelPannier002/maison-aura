@@ -1,0 +1,90 @@
+/* ==========================================================
+   9. Avis + 10. Offrir un moment
+   ========================================================== */
+.avis {
+  background: var(--noir-doux);
+  color: var(--creme);
+  text-align: center;
+}
+
+.avis__cadre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.avis__note {
+  margin: 0 0 0.5rem;
+  font-size: clamp(3rem, 2rem + 5vw, 5.5rem);
+  color: var(--ivoire);
+}
+
+.avis__note [aria-hidden='true'] {
+  color: var(--or);
+}
+
+.avis__source {
+  display: block;
+  font-size: 0.35em;
+  font-style: italic;
+  color: var(--or-clair);
+}
+
+.avis .bouton--contour {
+  border-color: var(--or);
+  color: var(--ivoire);
+}
+
+.avis .bouton--contour:hover {
+  background: var(--or);
+  color: var(--noir-doux);
+}
+
+.avis__liste {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(85vw, 380px);
+  gap: 1rem;
+  width: 100%;
+  margin: var(--espace-m) 0 0;
+  padding: 0 0 1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  text-align: left;
+}
+
+.avis__carte {
+  scroll-snap-align: start;
+  padding: 1.5rem;
+  border: 1px solid rgb(198 161 91 / 0.5);
+  border-radius: var(--rayon);
+}
+
+.offrir {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+.offrir__cadre {
+  max-width: 44rem;
+  text-align: center;
+}
+
+.offrir h2 {
+  color: var(--ivoire);
+}
+
+.offrir .surtitre {
+  color: var(--creme);
+}
+
+.offrir .bouton {
+  background: var(--ivoire);
+  border-color: var(--ivoire);
+  color: var(--terracotta-fonce);
+}
+
+.offrir .bouton:hover {
+  background: var(--creme);
+}

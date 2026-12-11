@@ -1,0 +1,135 @@
+/* ==========================================================
+   7. Prestations & tarifs — accordéons par famille
+   ========================================================== */
+.prestations {
+  background: linear-gradient(var(--ivoire), var(--creme));
+}
+
+#liste-prestations {
+  max-width: 860px;
+  margin-inline: auto;
+  border-top: 1px solid var(--or-clair);
+}
+
+.famille {
+  border-bottom: 1px solid var(--or-clair);
+}
+
+.famille__entete {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 64px;
+  padding: 0.75rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.famille__entete::-webkit-details-marker {
+  display: none;
+}
+
+.famille__entete::after {
+  content: '+';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--or);
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--noir-doux);
+}
+
+.famille[open] > .famille__entete::after {
+  content: '−';
+}
+
+.famille__nom {
+  flex: 1;
+  font-family: var(--police-titre);
+  font-size: var(--taille-h3);
+  font-weight: 600;
+  color: var(--noir-doux);
+}
+
+.famille__prix {
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+  text-align: right;
+}
+
+.famille__liste {
+  margin: 0;
+  padding: 0 0 1rem;
+  list-style: none;
+}
+
+.presta {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: 'infos prix' 'infos reserver';
+  gap: 0.25rem 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px dashed rgb(198 161 91 / 0.45);
+}
+
+.presta__infos { grid-area: infos; display: flex; flex-direction: column; }
+.presta__nom { font-weight: 500; }
+.presta__details { font-size: var(--taille-petit); color: var(--texte-doux); }
+
+.presta__prix {
+  grid-area: prix;
+  justify-self: end;
+  font-family: var(--police-titre);
+  font-size: 1.3rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.presta__reserver {
+  grid-area: reserver;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--taille-petit);
+  font-weight: 500;
+  color: var(--terracotta-fonce);
+  text-underline-offset: 0.25em;
+}
+
+.famille__note {
+  margin: 0 0 1rem;
+  font-size: var(--taille-petit);
+  font-style: italic;
+  color: var(--texte-doux);
+}
+
+.prestations__mention {
+  max-width: 860px;
+  margin: 1.5rem auto 0;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+.prestations__planity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: var(--espace-m);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .presta {
+    grid-template-columns: 1fr auto auto;
+    grid-template-areas: 'infos prix reserver';
+    align-items: center;
+    gap: 1.5rem;
+  }
+}

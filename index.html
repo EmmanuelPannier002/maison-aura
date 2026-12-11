@@ -5,14 +5,379 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <!-- Démo non indexée : à retirer au lancement officiel -->
     <meta name="robots" content="noindex, nofollow" />
-    <title>Maison Aura by Caëcilie — Salon de coiffure à Évrecy</title>
-    <meta name="description" content="Maison Aura, salon de coiffure non genré à Évrecy près de Caen : toutes les textures, Head Spa, Métamorphose et Colorimétrie." />
-    <meta name="theme-color" content="#B9544B" />
+    <title>Maison Aura by Caëcilie — Salon de coiffure à Évrecy, près de Caen</title>
+    <meta name="description" content="Maison Aura, salon de coiffure non genré à Évrecy près de Caen : toutes les textures de cheveux, Head Spa, Métamorphose et Colorimétrie. Réservation sur Planity." />
+    <meta name="theme-color" content="#FAF6F1" />
+
+    <!-- Partage sur les réseaux (Open Graph) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Maison Aura by Caëcilie — Salon de coiffure à Évrecy" />
+    <meta property="og:description" content="Le salon qui sublime vos cheveux, pas un genre. Toutes les textures, Head Spa et Métamorphose, près de Caen." />
+    <meta property="og:image" content="%BASE%images/facade.webp" />
+
+    <!-- La photo de façade est chargée en priorité (première image affichée) -->
+    <link rel="preload" as="image" type="image/avif" imagesrcset="%PRELOAD_FACADE%" imagesizes="100vw" fetchpriority="high" />
+
+    <!-- Fiche Google « salon de coiffure », générée depuis src/data/salon.js -->
+    <script type="application/ld+json">%FICHE_GOOGLE%</script>
   </head>
+
   <body>
-    <main id="app" class="conteneur">
-      <!-- Étape 1 : page de vérification, remplie par src/main.js à partir des données -->
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+    <!-- ============ 0. EN-TÊTE ============ -->
+    <header class="entete" id="entete">
+      <div class="entete__barre">
+        <a class="wordmark" href="#accueil" aria-label="Maison Aura by Caëcilie — retour en haut">
+          <span class="wordmark__nom">MAISON AURA</span>
+          <span class="wordmark__signature">by Caëcilie</span>
+        </a>
+
+        <nav class="nav" id="menu" aria-label="Menu principal">
+          <ul class="nav__liste">
+            <li><a href="#signatures">Signatures</a></li>
+            <li><a href="#head-spa">Head Spa</a></li>
+            <li><a href="#textures">Textures</a></li>
+            <li><a href="#prestations">Prestations</a></li>
+            <li><a href="#infos">Infos</a></li>
+          </ul>
+          <a class="bouton nav__reserver-mobile" data-lien="planity">Réserver sur Planity</a>
+        </nav>
+
+        <a class="bouton entete__reserver" data-lien="planity">Réserver</a>
+
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="burger__traits" aria-hidden="true"></span>
+          <span class="visuellement-cache">Ouvrir le menu</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="contenu">
+      <!-- ============ 1. INTRO (version fixe ; l'effet 3D arrive à l'étape 5) ============ -->
+      <section class="intro" id="accueil" aria-labelledby="intro-titre">
+        <photo-maison nom="facade" sizes="100vw" classe="intro__photo" prioritaire></photo-maison>
+        <div class="intro__voile" aria-hidden="true"></div>
+        <div class="intro__contenu">
+          <p class="intro__surtitre">Salon de coiffure · Évrecy</p>
+          <h1 id="intro-titre">Le salon qui sublime vos cheveux, pas un genre.</h1>
+          <div class="intro__actions">
+            <a class="bouton" data-lien="planity">Réserver</a>
+            <a class="bouton bouton--clair" href="#quiz">Quel soin pour moi ?</a>
+          </div>
+        </div>
+        <a class="intro__defiler" href="#manifeste">Faites défiler pour entrer</a>
+      </section>
+
+      <!-- ============ 2. MANIFESTE ============ -->
+      <section class="section manifeste" id="manifeste" aria-labelledby="manifeste-titre">
+        <div class="conteneur">
+          <header class="section__tete">
+            <p class="surtitre">Notre manifeste</p>
+            <h2 id="manifeste-titre">Beauté Pure</h2>
+            <svg class="ornement" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+          </header>
+
+          <ul class="piliers">
+            <li class="pilier">
+              <svg class="pilier__icone" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M14 10 C 14 26, 14 38, 14 54" />
+                <path d="M30 10 C 22 22, 38 30, 30 42 S 26 52, 30 54" />
+                <path d="M48 10 c -6 4, 6 8, 0 12 s 6 8, 0 12 s 6 8, 0 12 s 4 6, 0 8" />
+              </svg>
+              <h3>Toutes les textures</h3>
+              <p>Lisses, ondulés, bouclés, frisés, crépus : une équipe formée à chaque chevelure.</p>
+            </li>
+            <li class="pilier">
+              <svg class="pilier__icone" viewBox="0 0 64 64" aria-hidden="true">
+                <circle cx="27" cy="27" r="15" />
+                <circle cx="27" cy="27" r="7" />
+                <path d="M38 38 L 54 54" />
+              </svg>
+              <h3>L’analyse au microscope</h3>
+              <p>Chaque rendez-vous commence par un diagnostic de votre cuir chevelu, suivi d’un shampoing et d’un massage personnalisés.</p>
+            </li>
+            <li class="pilier">
+              <svg class="pilier__icone" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 10 V 54" />
+                <path d="M12 20 H 52" />
+                <path d="M12 20 L 6 36 H 18 Z" />
+                <path d="M52 20 L 46 36 H 58 Z" />
+                <path d="M22 54 H 42" />
+              </svg>
+              <h3>Des tarifs sans genre</h3>
+              <p>Vous payez selon la longueur et les besoins de vos cheveux, jamais selon votre genre.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ 3. NOS SIGNATURES ============ -->
+      <section class="section signatures" id="signatures" aria-labelledby="signatures-titre">
+        <div class="conteneur">
+          <header class="section__tete">
+            <p class="surtitre">Ce qui nous rend uniques</p>
+            <h2 id="signatures-titre">Nos signatures</h2>
+            <svg class="ornement" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+          </header>
+        </div>
+
+        <ul class="signatures__liste" aria-label="Nos quatre prestations signatures">
+          <li class="carte-arche">
+            <photo-maison nom="interieur-miroirs" sizes="(min-width: 1024px) 560px, 80vw" classe="carte-arche__photo"></photo-maison>
+            <div class="carte-arche__corps">
+              <h3>Métamorphose</h3>
+              <p>La transformation complète, pensée de A à Z pour vos cheveux : de 4&nbsp;h à 5&nbsp;h rien que pour vous.</p>
+              <p class="carte-arche__prix">À partir de <span data-prix-min="metamorphose"></span></p>
+              <div class="carte-arche__actions">
+                <a class="bouton bouton--contour" href="#prestations" data-filtre-famille="metamorphose">Découvrir</a>
+                <a class="bouton" data-lien="planity">Réserver</a>
+              </div>
+            </div>
+          </li>
+          <li class="carte-arche">
+            <photo-maison nom="bacs-shampoing" sizes="(min-width: 1024px) 560px, 80vw" classe="carte-arche__photo"></photo-maison>
+            <div class="carte-arche__corps">
+              <h3>Head Spa</h3>
+              <p>Un rituel bien-être pour le cuir chevelu : diagnostic, massage crânien et soin sur mesure.</p>
+              <p class="carte-arche__prix">À partir de <span data-prix-min="head-spa"></span></p>
+              <div class="carte-arche__actions">
+                <a class="bouton bouton--contour" href="#head-spa">Découvrir</a>
+                <a class="bouton" data-lien="planity">Réserver</a>
+              </div>
+            </div>
+          </li>
+          <li class="carte-arche">
+            <div class="photo-a-venir carte-arche__photo" role="img" aria-label="Photo à venir"><span>Photo à venir</span></div>
+            <div class="carte-arche__corps">
+              <h3>Spécialiste bouclés &amp; crépus</h3>
+              <p>Une expertise rare dans la région : des coiffeuses formées aux ondulés, bouclés, frisés et crépus.</p>
+              <p class="carte-arche__prix">Selon vos cheveux</p>
+              <div class="carte-arche__actions">
+                <a class="bouton bouton--contour" href="#textures">Découvrir</a>
+                <a class="bouton" data-lien="planity">Réserver</a>
+              </div>
+            </div>
+          </li>
+          <li class="carte-arche">
+            <div class="photo-a-venir carte-arche__photo" role="img" aria-label="Photo à venir"><span>Photo à venir</span></div>
+            <div class="carte-arche__corps">
+              <h3>Colorimétrie Signature</h3>
+              <p>Trouver les couleurs qui vous mettent en lumière, pour vos cheveux comme pour votre style.</p>
+              <p class="carte-arche__prix"><span data-prix="colorimetrie-signature"></span> · <span data-duree="colorimetrie-signature"></span></p>
+              <div class="carte-arche__actions">
+                <a class="bouton bouton--contour" href="#prestations" data-filtre-famille="colorimetrie">Découvrir</a>
+                <a class="bouton" data-lien="planity">Réserver</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- ============ 4. QUEL SOIN POUR MOI ? (questionnaire : étape 3) ============ -->
+      <section class="section quiz" id="quiz" aria-labelledby="quiz-titre">
+        <div class="conteneur">
+          <header class="section__tete">
+            <p class="surtitre">En trois questions</p>
+            <h2 id="quiz-titre">Quel soin pour moi ?</h2>
+            <svg class="ornement" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+          </header>
+          <div class="quiz__cadre" id="quiz-cadre">
+            <p class="quiz__attente">Le questionnaire sera installé à l’étape 3.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. UNIVERS HEAD SPA ============ -->
+      <section class="section head-spa" id="head-spa" aria-labelledby="head-spa-titre">
+        <div class="conteneur head-spa__grille">
+          <div class="head-spa__texte">
+            <p class="surtitre">Univers Head Spa</p>
+            <h2 id="head-spa-titre">Recharger</h2>
+            <svg class="ornement ornement--gauche" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+            <p class="head-spa__intro">Le Head Spa est un rituel de soin du cuir chevelu, inspiré des spas japonais. Un moment pour relâcher les tensions et offrir à vos cheveux un nouveau départ, dès la racine.</p>
+          </div>
+          <div class="head-spa__photo cadre-arche">
+            <photo-maison nom="bacs-shampoing" sizes="(min-width: 1024px) 420px, 80vw"></photo-maison>
+          </div>
+        </div>
+
+        <div class="conteneur">
+          <ol class="etapes">
+            <li class="etape"><span class="etape__numero" aria-hidden="true">1</span><h3>Analyse au microscope</h3><p>Un diagnostic précis de votre cuir chevelu pour choisir les bons soins.</p></li>
+            <li class="etape"><span class="etape__numero" aria-hidden="true">2</span><h3>Massage crânien</h3><p>Un massage enveloppant qui détend et stimule la circulation.</p></li>
+            <li class="etape"><span class="etape__numero" aria-hidden="true">3</span><h3>Soin adapté</h3><p>Des produits choisis selon votre diagnostic et votre texture.</p></li>
+            <li class="etape"><span class="etape__numero" aria-hidden="true">4</span><h3>Coiffage</h3><p>Vous repartez détendu·e, cheveux sublimés.</p></li>
+          </ol>
+
+          <div class="head-spa__tarifs">
+            <h3>Tarifs Head Spa</h3>
+            <div id="headspa-onglets"><!-- onglets remplis par src/js/contenu.js --></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. TOUTES LES TEXTURES ============ -->
+      <section class="section textures" id="textures" aria-labelledby="textures-titre">
+        <div class="conteneur">
+          <header class="section__tete">
+            <p class="surtitre">Chaque chevelure a sa place</p>
+            <h2 id="textures-titre">Toutes les textures</h2>
+            <svg class="ornement" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+            <p class="section__chapo">À Évrecy, à vingt minutes de Caen, Maison Aura accueille toutes les natures de cheveux. Notre équipe est formée à chaque texture, pour que vous n’ayez plus jamais à expliquer vos cheveux.</p>
+          </header>
+
+          <div class="textures__grille">
+            <article class="texture">
+              <svg class="texture__motif" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 10 H 116 M4 20 H 116 M4 30 H 116" /></svg>
+              <h3>Lisses</h3>
+              <p>Brushing, coupe, soin réparateur ou Head Spa : nous travaillons la matière, le mouvement et la brillance de vos cheveux lisses, fins ou épais.</p>
+              <a class="lien-fleche" href="#prestations" data-filtre-texture="lisses">Voir les tarifs<span class="visuellement-cache"> pour cheveux lisses</span></a>
+            </article>
+            <article class="texture">
+              <svg class="texture__motif" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20 C 18 4, 32 36, 46 20 S 74 4, 88 20 S 106 36, 116 20" /></svg>
+              <h3>Ondulés &amp; bouclés</h3>
+              <p>Coiffage qui respecte vos boucles, définition et hydratation : vos ondulations retrouvent leur ressort naturel, sans frisottis.</p>
+              <a class="lien-fleche" href="#prestations" data-filtre-texture="boucles">Voir les tarifs<span class="visuellement-cache"> pour cheveux ondulés et bouclés</span></a>
+            </article>
+            <article class="texture">
+              <svg class="texture__motif" viewBox="0 0 120 40" aria-hidden="true"><path d="M4 20 c 4 -10, 8 10, 12 0 s 8 10, 12 0 s 8 10, 12 0 s 8 10, 12 0 s 8 10, 12 0 s 8 10, 12 0 s 8 10, 12 0 s 8 10, 12 0 s 8 10, 12 0" /></svg>
+              <h3>Frisés &amp; crépus</h3>
+              <p>Des gestes et des temps adaptés aux cheveux frisés et crépus, une expertise encore rare dans le Calvados. Ici, on prend le temps qu’il faut.</p>
+              <a class="lien-fleche" href="#prestations" data-filtre-texture="crepus">Voir les tarifs<span class="visuellement-cache"> pour cheveux frisés et crépus</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. PRESTATIONS & TARIFS ============ -->
+      <section class="section prestations" id="prestations" aria-labelledby="prestations-titre">
+        <div class="conteneur">
+          <header class="section__tete">
+            <p class="surtitre">Prestations &amp; tarifs</p>
+            <h2 id="prestations-titre">Notre carte</h2>
+            <svg class="ornement" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+          </header>
+
+          <div id="liste-prestations"><!-- rempli par src/js/prestations.js --></div>
+
+          <p class="prestations__mention" data-texte="mention-tarifs"></p>
+          <div class="prestations__planity">
+            <p>Liste complète et réservation sur Planity</p>
+            <a class="bouton" data-lien="planity">Voir sur Planity</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 8. L'ÉQUIPE ============ -->
+      <section class="section equipe" id="equipe" aria-labelledby="equipe-titre">
+        <div class="conteneur">
+          <header class="section__tete">
+            <p class="surtitre">Les mains derrière vos cheveux</p>
+            <h2 id="equipe-titre">L’équipe</h2>
+            <svg class="ornement" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+          </header>
+          <ul class="equipe__liste" id="liste-equipe"><!-- rempli par src/js/contenu.js --></ul>
+        </div>
+      </section>
+
+      <!-- ============ 9. AVIS ============ -->
+      <section class="section avis" id="avis" aria-labelledby="avis-titre">
+        <div class="conteneur avis__cadre">
+          <h2 id="avis-titre" class="avis__note"><span data-texte="note"></span>&nbsp;<span aria-hidden="true">★</span><span class="visuellement-cache"> sur 5</span> <span class="avis__source">sur Planity</span></h2>
+          <p>La note donnée par nos client·es sur Planity.</p>
+          <a class="bouton bouton--contour" data-lien="planity">Lire les avis sur Planity</a>
+          <ul class="avis__liste" id="liste-avis" hidden><!-- vrais avis uniquement, voir salon.js --></ul>
+        </div>
+      </section>
+
+      <!-- ============ 10. OFFRIR UN MOMENT ============ -->
+      <section class="section offrir" id="offrir" aria-labelledby="offrir-titre">
+        <div class="conteneur offrir__cadre">
+          <p class="surtitre">Carte cadeau</p>
+          <h2 id="offrir-titre">Offrez une parenthèse</h2>
+          <p>Un Head Spa, une Métamorphose ou simplement un moment pour soi : offrez une carte cadeau Maison Aura, à utiliser sur la prestation de son choix.</p>
+          <a class="bouton" data-lien="cadeau">Offrir sur Planity</a>
+        </div>
+      </section>
+
+      <!-- ============ 11. INFOS PRATIQUES ============ -->
+      <section class="section infos" id="infos" aria-labelledby="infos-titre">
+        <div class="conteneur">
+          <header class="section__tete">
+            <p class="surtitre">Nous trouver</p>
+            <h2 id="infos-titre">Infos pratiques</h2>
+            <svg class="ornement" viewBox="0 0 240 24" aria-hidden="true"><path d="M2 12 C 40 0, 80 24, 120 12 S 200 0, 238 12" /></svg>
+          </header>
+
+          <div class="infos__grille">
+            <div class="infos__bloc">
+              <h3>Adresse</h3>
+              <address>
+                <span data-texte="adresse"></span><br />
+                <a data-lien="tel"><span data-texte="telephone"></span></a><br />
+                <a data-lien="instagram"><span data-texte="instagram"></span></a>
+              </address>
+              <div class="infos__itineraire">
+                <a class="bouton bouton--contour" data-lien="maps-google">Itinéraire Google Maps</a>
+                <a class="bouton bouton--contour" data-lien="maps-apple">Itinéraire Plans</a>
+              </div>
+              <ul class="infos__voisines" id="sous-le-meme-toit" hidden></ul>
+            </div>
+
+            <div class="infos__bloc">
+              <h3>Horaires</h3>
+              <p class="horaires__statut" id="horaires-statut" aria-live="polite"></p>
+              <dl class="horaires" id="liste-horaires"><!-- rempli par src/js/horaires.js --></dl>
+            </div>
+
+            <div class="infos__photo cadre-arche">
+              <photo-maison nom="veranda-salon" sizes="(min-width: 1024px) 380px, 90vw"></photo-maison>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 12. NOTRE AUTRE SALON ============ -->
+      <section class="section autre-salon" aria-labelledby="autre-salon-titre">
+        <div class="conteneur autre-salon__cadre">
+          <p class="surtitre">Notre autre salon</p>
+          <h2 id="autre-salon-titre" data-texte="autre-nom"></h2>
+          <p><span data-texte="autre-adresse"></span><br /><a data-lien="autre-tel"><span data-texte="autre-telephone"></span></a></p>
+          <a class="bouton bouton--contour" data-lien="autre-planity">Réserver sur Planity<span class="visuellement-cache"> chez Peigne Ciseaux</span></a>
+        </div>
+      </section>
     </main>
+
+    <!-- ============ 13. PIED DE PAGE ============ -->
+    <footer class="pied">
+      <div class="conteneur pied__grille">
+        <a class="wordmark wordmark--clair" href="#accueil" aria-label="Maison Aura by Caëcilie — retour en haut">
+          <span class="wordmark__nom">MAISON AURA</span>
+          <span class="wordmark__signature">by Caëcilie</span>
+        </a>
+        <nav aria-label="Liens du pied de page">
+          <ul class="pied__liens">
+            <li><a href="#signatures">Signatures</a></li>
+            <li><a href="#head-spa">Head Spa</a></li>
+            <li><a href="#prestations">Prestations</a></li>
+            <li><a href="#offrir">Carte cadeau</a></li>
+            <li><a href="#infos">Infos pratiques</a></li>
+            <li><a data-lien="instagram">Instagram</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+          </ul>
+        </nav>
+        <p class="pied__credit">Site réalisé par Peace of Advice</p>
+      </div>
+    </footer>
+
+    <!-- ============ BARRE FIXE MOBILE ============ -->
+    <div class="barre-mobile">
+      <a class="bouton" data-lien="planity">Réserver</a>
+      <a class="bouton bouton--contour" data-lien="tel">Appeler</a>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

@@ -37,6 +37,22 @@ Tout le texte qui change se trouve dans deux fichiers :
 - `src/styles/` : `variables.css` (couleurs, polices), `base.css`, puis un fichier par section.
 - `tests/` : tests automatiques et captures d'écran.
 
+## Vérifier le rendu
+
+```bash
+npm run screenshots
+```
+Prend des captures sur iPhone, petit Android, iPad et deux écrans d'ordinateur, dans le dossier `captures/`.
+
+```bash
+npm run test:debordement
+```
+Vérifie qu'aucune largeur d'écran (de 320 à 1920 px) ne fait apparaître de défilement horizontal.
+
+## Photos
+
+Les photos d'origine sont dans `public/images/`. Pour en ajouter une : la déposer dans ce dossier, puis la déclarer dans `src/data/images.js` (taille + texte alternatif). Les versions allégées sont fabriquées automatiquement au lancement.
+
 ## Déployer
 
 Section à compléter à l'étape 8 (GitHub Pages).

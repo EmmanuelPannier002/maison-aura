@@ -1,0 +1,145 @@
+/* ==========================================================
+   1. Intro — version fixe (l'effet « Pousser la porte » arrive à l'étape 5)
+   ========================================================== */
+.intro {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: calc(100svh - var(--hauteur-barre-mobile));
+  padding: calc(var(--hauteur-entete) + 2rem) 0 4.5rem;
+  color: var(--ivoire);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.intro__photo,
+.intro__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 40%;
+  z-index: -2;
+}
+
+.intro__voile {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgb(34 28 27 / 0.82) 0%, rgb(34 28 27 / 0.35) 45%, rgb(34 28 27 / 0.05) 75%),
+    linear-gradient(to bottom, rgb(34 28 27 / 0.25), transparent 25%);
+}
+
+.intro__contenu {
+  width: min(100% - 2 * var(--espace-m), var(--largeur-max));
+  margin-inline: auto;
+}
+
+.intro__surtitre {
+  margin-bottom: 0.75rem;
+  font-size: var(--taille-petit);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--or-clair);
+}
+
+.intro h1 {
+  max-width: 14ch;
+  color: var(--ivoire);
+  font-size: clamp(2.4rem, 1.6rem + 4.2vw, 5.4rem);
+  text-wrap: balance;
+}
+
+.intro__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: var(--espace-m);
+}
+
+.intro__defiler {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--creme);
+  white-space: nowrap;
+}
+
+.intro__defiler::after {
+  content: '';
+  width: 1px;
+  height: 18px;
+  background: var(--or-clair);
+}
+
+/* Écran en portrait (téléphone, tablette) : la photo occupe le haut sans couper l'enseigne,
+   le texte s'installe dessous sur fond sombre */
+@media (max-aspect-ratio: 1 / 1) {
+  .intro {
+    --hauteur-photo: min(100vw, 60svh);
+    background: var(--noir-doux);
+  }
+  .intro__photo {
+    top: var(--hauteur-entete);
+    bottom: auto;
+    height: var(--hauteur-photo);
+  }
+  .intro__photo img {
+    object-position: 50% 30%;
+  }
+  .intro__voile {
+    background: linear-gradient(
+      to bottom,
+      transparent calc(var(--hauteur-entete) + var(--hauteur-photo) * 0.45),
+      var(--noir-doux) calc(var(--hauteur-entete) + var(--hauteur-photo))
+    );
+  }
+  .intro {
+    padding-top: calc(var(--hauteur-entete) + var(--hauteur-photo) * 0.7);
+  }
+}
+
+/* Téléphone en paysage : on réduit pour que tout tienne */
+@media (orientation: landscape) and (max-height: 500px) {
+  .intro {
+    padding-bottom: 3rem;
+  }
+  .intro h1 {
+    font-size: clamp(1.8rem, 5vh + 1rem, 2.6rem);
+    max-width: 22ch;
+  }
+  .intro__actions {
+    margin-top: 1rem;
+  }
+  .intro__defiler {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) and (min-aspect-ratio: 1 / 1) {
+  .intro {
+    min-height: 100svh;
+    padding-bottom: 6rem;
+  }
+  .intro h1 {
+    max-width: 19ch;
+    font-size: clamp(3rem, 1.5rem + 3vw, 4.6rem);
+  }
+  .intro__voile {
+    background:
+      linear-gradient(to top, rgb(34 28 27 / 0.85) 0%, rgb(34 28 27 / 0.45) 40%, transparent 65%),
+      linear-gradient(to right, rgb(34 28 27 / 0.45), transparent 60%);
+  }
+}

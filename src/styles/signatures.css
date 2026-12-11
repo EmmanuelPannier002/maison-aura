@@ -1,0 +1,93 @@
+/* ==========================================================
+   3. Nos signatures — carrousel à glisser sur mobile, grille 2×2 sur ordinateur
+   ========================================================== */
+.signatures {
+  background: linear-gradient(var(--ivoire), var(--creme) 60%, var(--ivoire));
+}
+
+.signatures__liste {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(80vw, 340px);
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0.5rem var(--espace-m) 1.5rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--espace-m);
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--or-clair) transparent;
+}
+
+.carte-arche {
+  display: flex;
+  flex-direction: column;
+  scroll-snap-align: start;
+  background: var(--ivoire);
+  border-radius: var(--rayon-arche);
+  box-shadow: var(--ombre-douce);
+  overflow: hidden;
+}
+
+.carte-arche__photo,
+.carte-arche__photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.carte-arche__photo.photo-a-venir {
+  display: grid;
+  aspect-ratio: 4 / 3;
+}
+
+.carte-arche__corps {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.carte-arche__corps p {
+  color: var(--texte-doux);
+}
+
+.carte-arche__prix {
+  margin-top: auto;
+  font-family: var(--police-titre);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--noir-doux) !important;
+}
+
+.carte-arche__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.carte-arche__actions .bouton {
+  flex: 1 1 auto;
+  padding-inline: 1.1em;
+}
+
+@media (min-width: 1024px) {
+  .signatures__liste {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    width: min(100% - 2 * var(--espace-m), var(--largeur-max));
+    margin-inline: auto;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .carte-arche__photo,
+  .carte-arche__photo img,
+  .carte-arche__photo.photo-a-venir {
+    aspect-ratio: 16 / 10;
+  }
+}
