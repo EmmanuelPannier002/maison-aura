@@ -25,6 +25,7 @@ import './styles/equipe.css';
 import './styles/avis-offrir.css';
 import './styles/infos.css';
 import './styles/pied.css';
+import './styles/animations.css';
 
 import { remplirContenus } from './js/contenu.js';
 import { activerMenu } from './js/menu.js';
@@ -32,6 +33,7 @@ import { afficherPrestations, appliquerFiltre, filtrePourFamille } from './js/pr
 import { afficherHoraires } from './js/horaires.js';
 import { activerQuiz } from './js/quiz.js';
 import { activerIntro } from './js/intro.js';
+import { activerAnimations } from './js/animations.js';
 
 remplirContenus();
 afficherPrestations(document.querySelector('#liste-prestations'));
@@ -39,6 +41,7 @@ afficherHoraires(document.querySelector('#liste-horaires'));
 activerMenu();
 activerQuiz(document.querySelector('#quiz-cadre'));
 activerIntro(document.querySelector('#accueil'));
+activerAnimations();
 
 // Liens « Découvrir » et « Voir les tarifs » : ils règlent les filtres avant d'arriver à la carte
 document.addEventListener('click', (e) => {

@@ -1,0 +1,59 @@
+/* ==========================================================
+   Animations globales : fil doré et reflet des boutons
+   ========================================================== */
+
+/* Le fil doré (ajouté par src/js/animations.js, ordinateur uniquement) */
+main {
+  position: relative;
+}
+
+.fil-dore {
+  position: absolute;
+  left: 0;
+  pointer-events: none;
+  overflow: visible;
+  max-width: none;
+}
+
+.fil-dore__trace {
+  fill: none;
+  stroke: var(--or);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+
+.fil-dore__pointe {
+  fill: var(--or-clair);
+  filter: drop-shadow(0 0 5px rgb(227 203 146 / 0.9));
+  transition: opacity 0.3s;
+}
+
+/* Reflet doré qui traverse les boutons : au survol (souris) ou à l'appui (tactile) */
+@media (prefers-reduced-motion: no-preference) {
+  .bouton {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .bouton::after {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 35%, rgb(227 203 146 / 0.55) 50%, transparent 65%);
+    translate: -110% 0;
+    pointer-events: none;
+  }
+  .bouton:active::after {
+    translate: 110% 0;
+    transition: translate 0.6s var(--easing-doux);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .bouton:hover::after {
+    translate: 110% 0;
+    transition: translate 0.9s var(--easing-doux);
+  }
+}

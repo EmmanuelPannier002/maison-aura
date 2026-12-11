@@ -21,6 +21,7 @@ export async function chargerToutLaPage(page) {
     }
     window.scrollTo({ top: 0, behavior: 'instant' });
   });
+  await page.waitForTimeout(1500); // fin des apparitions en douceur
   await page.waitForLoadState('networkidle');
   // attendre que chaque photo soit réellement décodée
   await page.evaluate(() =>
