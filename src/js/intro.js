@@ -7,13 +7,10 @@
 // ==========================================================
 import { activerIntroFallback } from './intro-fallback.js';
 
+// Test léger : on ne crée PAS de contexte graphique ici (c'est coûteux au démarrage).
+// La couche 3D le crée elle-même plus tard ; en cas d'échec, la version simple reste.
 function webglDisponible() {
-  try {
-    const toile = document.createElement('canvas');
-    return Boolean(toile.getContext('webgl2') || toile.getContext('webgl'));
-  } catch {
-    return false;
-  }
+  return 'WebGL2RenderingContext' in window || 'WebGLRenderingContext' in window;
 }
 
 // Règle du brief : 4 cœurs ou moins, ou 4 Go de mémoire ou moins → version simple

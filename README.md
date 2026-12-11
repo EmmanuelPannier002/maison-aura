@@ -66,6 +66,30 @@ Teste le questionnaire dans un vrai navigateur (souris, clavier, téléphone) et
 - Pour forcer une version pendant une démo, ajoutez à l'adresse : `?intro=3d`, `?intro=simple` ou `?intro=fixe` (photo seule).
 - Les cartes de profondeur (`public/images/*-depth.webp`) sont approximatives. Pour les refaire : `npm run profondeurs`. Pour couper l'effet de relief : `PARALLAXE = 0` dans `src/js/intro-3d.js`.
 
+## Tester la version finale (sur ordinateur et sur iPhone)
+
+```bash
+npm run apercu
+```
+
+Cette commande fabrique le site, puis l'affiche exactement comme il sera en ligne :
+- sur l'ordinateur : http://localhost:4173/maison-aura/
+- sur un téléphone connecté au **même Wi-Fi** : l'adresse « Sur votre téléphone » affichée dans le terminal.
+
+Arrêter : Ctrl + C dans le terminal.
+
+## Qualité mesurée (Lighthouse, version finale)
+
+| | Mobile (4G simulée) | Ordinateur |
+|---|---|---|
+| Performance | 98 | 90 |
+| Accessibilité | 100 | 100 |
+| Bonnes pratiques | 100 | 100 |
+| Affichage principal (LCP) | 2,3 s | 0,3 s |
+| Décalage de mise en page (CLS) | 0 | 0,02 |
+
+Le référencement (SEO) est volontairement bas : la démo est non indexée (`noindex`), à retirer au lancement.
+
 ## Photos
 
 Les photos d'origine sont dans `public/images/`. Pour en ajouter une : la déposer dans ce dossier, puis la déclarer dans `src/data/images.js` (taille + texte alternatif). Les versions allégées sont fabriquées automatiquement au lancement.

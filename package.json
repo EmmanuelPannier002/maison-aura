@@ -8,13 +8,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "apercu": "npm run build && node scripts/apercu.js",
     "test": "vitest run",
     "screenshots": "playwright test tests/screenshots.spec.js",
     "images": "node scripts/images.js",
     "predev": "npm run images",
     "prebuild": "npm run images",
     "test:debordement": "playwright test tests/overflow.spec.js",
-    "test:navigateur": "playwright test tests/quiz.spec.js tests/prestations.spec.js tests/overflow.spec.js tests/intro.spec.js tests/animations.spec.js",
+    "test:navigateur": "playwright test tests/quiz.spec.js tests/prestations.spec.js tests/overflow.spec.js tests/intro.spec.js tests/animations.spec.js tests/qualite.spec.js",
     "profondeurs": "node scripts/profondeurs.js"
   },
   "dependencies": {
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "lighthouse": "^13.8.0",
     "sharp": "^0.35.6",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"

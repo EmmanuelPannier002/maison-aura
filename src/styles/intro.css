@@ -284,12 +284,15 @@
 
 /* ==========================================================
    Mode séquence (JavaScript actif)
+   .avec-intro est posée sur <html> par une ligne de script dans <head>, AVANT le
+   premier affichage : l'intro a ainsi tout de suite sa hauteur définitive
+   (sinon la suite de la page serait poussée vers le bas au démarrage du JavaScript).
    ========================================================== */
-.intro--sequence {
+.avec-intro .intro {
   height: 200svh;
 }
 
-.intro--sequence .intro__scene {
+.avec-intro .intro__scene {
   position: sticky;
   top: 0;
   height: 100svh;
@@ -311,7 +314,7 @@
   will-change: transform;
 }
 
-.intro--sequence .intro__defiler {
+.avec-intro .intro__defiler {
   bottom: calc(var(--hauteur-barre-mobile) + 0.75rem);
 }
 
@@ -342,11 +345,9 @@
       var(--noir-doux) calc(var(--hauteur-entete) + var(--hauteur-photo))
     );
   }
+  /* Le texte peut monter un peu sur le bas de la photo (fondu sombre) : même valeur
+     avec et sans séquence, pour que rien ne saute quand le JavaScript démarre */
   .intro__scene {
-    padding-top: calc(var(--hauteur-entete) + var(--hauteur-photo) * 0.7);
-  }
-  /* Séquence : la scène ne dépasse jamais l'écran, le texte peut monter un peu sur la photo */
-  .intro--sequence .intro__scene {
     padding-top: calc(var(--hauteur-entete) + var(--hauteur-photo) * 0.45);
   }
   .intro__bienvenue {
@@ -362,8 +363,9 @@
 /* Téléphone en paysage : on réduit pour que tout tienne */
 @media (orientation: landscape) and (max-height: 500px) {
   .intro__scene,
-  .intro--sequence .intro__scene {
-    padding-bottom: 3rem;
+  .avec-intro .intro__scene {
+    padding-top: calc(var(--hauteur-entete) + 1rem);
+    padding-bottom: calc(var(--hauteur-barre-mobile) + 1rem); /* au-dessus de la barre du bas */
   }
   .intro h1 {
     font-size: clamp(1.8rem, 5vh + 1rem, 2.6rem);
@@ -378,17 +380,23 @@
   .intro__bienvenue {
     font-size: clamp(2.8rem, 14vh, 5rem);
   }
+  /* photo très présente en paysage : on assombrit le côté du texte pour la lisibilité */
+  .intro__voile {
+    background:
+      linear-gradient(to right, rgb(34 28 27 / 0.8), rgb(34 28 27 / 0.45) 55%, rgb(34 28 27 / 0.1)),
+      linear-gradient(to top, rgb(34 28 27 / 0.5), transparent 40%);
+  }
 }
 
 @media (min-width: 1024px) and (min-aspect-ratio: 1 / 1) {
-  .intro--sequence {
+  .avec-intro .intro {
     height: 250svh;
   }
   .intro__scene {
     min-height: 100svh;
     padding-bottom: 6rem;
   }
-  .intro--sequence .intro__scene {
+  .avec-intro .intro__scene {
     padding-bottom: 6rem;
   }
   .intro h1 {

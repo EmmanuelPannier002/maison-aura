@@ -143,7 +143,15 @@ export async function lancerIntro3d(section, sequence) {
   toile.setAttribute('aria-hidden', 'true');
   cadre.insertBefore(toile, cadre.querySelector('.intro__plan--lignes'));
 
-  const rendu = new WebGLRenderer({ canvas: toile, antialias: false, powerPreference: 'high-performance' });
+  let rendu;
+  try {
+    rendu = new WebGLRenderer({ canvas: toile, antialias: false, powerPreference: 'high-performance' });
+  } catch (erreur) {
+    // WebGL refusé (désactivé, carte graphique absente…) : on laisse la version simple
+    toile.remove();
+    [...textures, ...profondeurs].forEach((t) => t.dispose());
+    throw erreur;
+  }
   rendu.setPixelRatio(Math.min(devicePixelRatio, 1.5));
 
   const versVec2 = ([x, y]) => new Vector2(x / 100, y / 100);

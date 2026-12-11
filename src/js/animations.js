@@ -174,6 +174,12 @@ function faireApparaitre() {
         gsap.to(lot, { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out', stagger: 0.12, clearProps: 'transform' }),
     });
   }
+  // Au clavier : un élément qui reçoit le focus apparaît tout de suite, sans attendre l'animation
+  document.addEventListener('focusin', (e) => {
+    for (let n = e.target; n && n !== document.body; n = n.parentElement) {
+      if (n.style.opacity === '0') gsap.to(n, { opacity: 1, y: 0, duration: 0.3, overwrite: true });
+    }
+  });
   // Head Spa : les numéros des 4 étapes s'allument l'un après l'autre
   ScrollTrigger.batch('.etape__numero', {
     start: 'top 88%',

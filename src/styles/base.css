@@ -134,7 +134,7 @@ a { color: inherit; }
 .wordmark__signature {
   font-family: var(--police-signature);
   font-size: 1.1rem;
-  color: var(--terracotta);
+  color: var(--terracotta-fonce); /* contraste suffisant sur l'ivoire */
   margin-top: -0.15em;
 }
 

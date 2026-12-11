@@ -2,6 +2,21 @@
    Variables du site (couleurs, polices, espacements).
    Modifier une valeur ici la change partout sur le site.
    ========================================================== */
+/* Polices de secours ajustées : pendant le chargement des vraies polices,
+   le texte occupe déjà (presque) la même place → la page ne « saute » pas à leur arrivée.
+   Proportions mesurées sur nos titres : Georgia est 14 % plus large que Cormorant,
+   Arial 7 % plus large que Jost. */
+@font-face {
+  font-family: 'Cormorant repli';
+  src: local('Georgia');
+  size-adjust: 87.5%;
+}
+@font-face {
+  font-family: 'Jost repli';
+  src: local('Arial'), local('Helvetica');
+  size-adjust: 93.5%;
+}
+
 :root {
   /* Couleurs — relevées sur les photos du salon */
   --terracotta: #B9544B;   /* enseigne, couleur signature, boutons principaux */
@@ -16,9 +31,9 @@
   --texte-doux: #6B5A55;   /* texte secondaire (contraste 6:1 sur ivoire) */
 
   /* Polices (auto-hébergées via @fontsource) */
-  --police-titre: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --police-titre: 'Cormorant Garamond', 'Cormorant repli', Georgia, 'Times New Roman', serif;
   --police-signature: 'Pinyon Script', 'Snell Roundhand', cursive;
-  --police-texte: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --police-texte: 'Jost', 'Jost repli', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Tailles de texte fluides : clamp(minimum, idéal, maximum) */
   --taille-texte: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);

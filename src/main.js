@@ -41,7 +41,9 @@ afficherHoraires(document.querySelector('#liste-horaires'));
 activerMenu();
 activerQuiz(document.querySelector('#quiz-cadre'));
 activerIntro(document.querySelector('#accueil'));
-activerAnimations();
+// Les animations du reste de la page se préparent quand le navigateur est libre
+// (le premier affichage reste ainsi le plus rapide possible)
+(window.requestIdleCallback ?? ((f) => setTimeout(f, 200)))(activerAnimations, { timeout: 1500 });
 
 // Liens « Découvrir » et « Voir les tarifs » : ils règlent les filtres avant d'arriver à la carte
 document.addEventListener('click', (e) => {
