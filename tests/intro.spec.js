@@ -134,3 +134,41 @@ test('version fixe (?intro=fixe) : sans hauteur ajoutée ni bouton « Passer »'
   expect(await page.locator('#accueil').evaluate((s) => s.offsetHeight)).toBeLessThanOrEqual(a.height);
   await contexte.close();
 });
+
+// Mesure du nombre d'images par seconde pendant le défilement de l'intro 3D
+// (ordinateur, puis profil mobile avec processeur ralenti ×4). Le navigateur de test
+// dessine la 3D sans carte graphique : les vrais appareils font mieux.
+for (const [nom, a, ralenti] of [['ordinateur', APPAREILS[3], 1], ['mobile CPU ×4', APPAREILS[0], 4]]) {
+  test(`images par seconde de l'intro — ${nom}`, async ({ browser }) => {
+    const contexte = await contexteDe(browser, a);
+    const page = await contexte.newPage();
+    await preparer(page, '3d');
+    const cdp = await contexte.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: ralenti });
+    const mesure = await page.evaluate(async () => {
+      const s = document.querySelector('#accueil');
+      const course = s.offsetHeight - innerHeight;
+      const durees = [];
+      let t0 = performance.now();
+      const debut = t0;
+      await new Promise((fin) => {
+        const pas = (t) => {
+          durees.push(t - t0);
+          t0 = t;
+          const f = Math.min(1, (t - debut) / 4000);
+          scrollTo(0, course * f * 0.95);
+          if (f < 1) requestAnimationFrame(pas);
+          else fin();
+        };
+        requestAnimationFrame(pas);
+      });
+      durees.shift();
+      const moy = durees.reduce((x, y) => x + y, 0) / durees.length;
+      const tri = [...durees].sort((x, y) => x - y);
+      return { fps: Math.round(1000 / moy), p95: Math.round(tri[Math.floor(tri.length * 0.95)]), etat: s.dataset.intro3d };
+    });
+    console.log(`FPS INTRO (${nom}) : ${mesure.fps} images/s · 95 % des images < ${mesure.p95} ms · 3D ${mesure.etat}`);
+    expect(mesure.etat).toBe('pret');
+    await contexte.close();
+  });
+}

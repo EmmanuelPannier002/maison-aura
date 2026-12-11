@@ -30,7 +30,7 @@
     <meta property="og:image" content="%URL%%IMAGE_PARTAGE%" />
 
     <!-- La photo de façade est chargée en priorité (première image affichée) -->
-    <link rel="preload" as="image" type="image/avif" imagesrcset="%PRELOAD_FACADE%" imagesizes="100vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/avif" imagesrcset="%PRELOAD_FACADE%" imagesizes="(min-width: 768px) 34vw, 62vw" fetchpriority="high" />
 
     <!-- Fiche Google « salon de coiffure », générée depuis src/data/salon.js -->
     <script type="application/ld+json">%FICHE_GOOGLE%</script>

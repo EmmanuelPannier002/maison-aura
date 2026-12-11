@@ -8,6 +8,10 @@
   padding-block: clamp(2.75rem, 2rem + 3vw, 4.5rem);
 }
 
+.avis__bouton {
+  white-space: nowrap;
+}
+
 .avis__bandeau {
   display: grid;
   justify-items: center;
@@ -60,12 +64,13 @@
 @media (min-width: 768px) {
   .avis__bandeau {
     grid-template-columns: auto auto auto;
+    gap: 0.35rem clamp(1.5rem, 3vw, 2.5rem);
     align-items: center;
     justify-content: center;
     text-align: left;
   }
   .avis__details {
-    padding-left: 2.5rem;
+    padding-left: clamp(1.5rem, 3vw, 2.5rem);
     border-left: 1px solid rgb(198 161 91 / 0.45);
   }
   .avis__bouton {
