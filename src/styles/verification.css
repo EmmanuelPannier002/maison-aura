@@ -1,0 +1,12 @@
+/* Styles de la page de vérification de l'étape 1 (sera supprimé à l'étape 2) */
+#app section { padding-block: var(--espace-m); border-top: 1px solid var(--or-clair); }
+.verif__entete { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-block: var(--espace-m); }
+.verif__etape { margin: 0; color: var(--texte-doux); font-size: var(--taille-petit); }
+.verif__palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+.verif__palette span { display: block; height: 64px; border-radius: var(--rayon-arche); border: 1px solid #0001; margin-bottom: .4rem; }
+.verif__titre { font-family: var(--police-titre); font-size: var(--taille-h2); color: var(--noir-doux); }
+.verif__script { font-family: var(--police-signature); font-size: 2.5rem; color: var(--terracotta); }
+.verif__photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 1rem; }
+.verif__photos img { border-radius: var(--rayon-arche); aspect-ratio: 3 / 4; object-fit: cover; width: 100%; }
+.verif__photos figcaption { font-size: var(--taille-petit); color: var(--texte-doux); }
+#app section .bouton { margin: .25rem .5rem .25rem 0; }

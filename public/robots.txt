@@ -1,0 +1,4 @@
+# Site de démonstration : on demande aux moteurs de recherche de ne rien indexer.
+# À retirer au lancement officiel (remplacer par "Allow: /").
+User-agent: *
+Disallow: /

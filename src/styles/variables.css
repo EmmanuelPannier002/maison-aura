@@ -1,0 +1,51 @@
+/* ==========================================================
+   Variables du site (couleurs, polices, espacements).
+   Modifier une valeur ici la change partout sur le site.
+   ========================================================== */
+:root {
+  /* Couleurs — relevées sur les photos du salon */
+  --terracotta: #B9544B;   /* enseigne, couleur signature, boutons principaux */
+  --terracotta-fonce: #9E4239; /* survol des boutons + petit texte terracotta (5,9:1 sur ivoire ; le terracotta pur fait 4,4:1) */
+  --creme: #F1E4CF;        /* lettres de l'enseigne, fonds chauds */
+  --ivoire: #FAF6F1;       /* fond principal */
+  --rose-poudre: #E9D6D1;  /* murs du salon, fonds de sections */
+  --or: #C6A15B;           /* lignes dorées, miroirs — décoration et gros titres uniquement */
+  --or-clair: #E3CB92;
+  --noir-doux: #221C1B;    /* fauteuils, textes forts */
+  --texte: #3B302D;        /* texte courant (contraste 11:1 sur ivoire) */
+  --texte-doux: #6B5A55;   /* texte secondaire (contraste 6:1 sur ivoire) */
+
+  /* Polices (auto-hébergées via @fontsource) */
+  --police-titre: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --police-signature: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --police-texte: 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Tailles de texte fluides : clamp(minimum, idéal, maximum) */
+  --taille-texte: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --taille-petit: clamp(0.875rem, 0.85rem + 0.15vw, 0.95rem);
+  --taille-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+  --taille-h2: clamp(2rem, 1.6rem + 2vw, 3.25rem);
+  --taille-h1: clamp(2.5rem, 1.8rem + 3.5vw, 5rem);
+
+  /* Espacements */
+  --espace-xs: 0.5rem;
+  --espace-s: 1rem;
+  --espace-m: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
+  --espace-l: clamp(3rem, 2rem + 4vw, 6rem);
+  --largeur-max: 1200px;   /* conteneur de texte sur ordinateur */
+
+  /* Formes */
+  --rayon: 12px;
+  --rayon-arche: 999px 999px var(--rayon) var(--rayon); /* miroirs en arche */
+  --zone-tactile: 48px;    /* taille minimale des boutons */
+
+  /* Mouvements */
+  --duree: 0.8s;
+  --easing-doux: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree: 0.01s;
+  }
+}

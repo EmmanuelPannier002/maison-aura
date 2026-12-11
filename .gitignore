@@ -1,0 +1,11 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+captures/
+.DS_Store
+
+# Documents de travail (non publiés : le dépôt GitHub sera public)
+BRIEF-maison-aura.md
+maison-aura-photos.zip
+.claude/

@@ -1,0 +1,135 @@
+/* ==========================================================
+   Styles de base : remise à zéro, typographie, boutons.
+   ========================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ivoire);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: 1.6;
+  overflow-x: clip; /* jamais de défilement horizontal */
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--noir-doux);
+  margin: 0 0 var(--espace-s);
+}
+
+h1 { font-size: var(--taille-h1); }
+h2 { font-size: var(--taille-h2); }
+h3 { font-size: var(--taille-h3); font-weight: 600; }
+
+p { margin: 0 0 var(--espace-s); }
+
+a { color: inherit; }
+
+/* Focus bien visible pour la navigation au clavier */
+:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.conteneur {
+  width: min(100% - 2 * var(--espace-m), var(--largeur-max));
+  margin-inline: auto;
+}
+
+/* Texte réservé aux lecteurs d'écran */
+.visuellement-cache {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Boutons */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: var(--zone-tactile);
+  padding: 0.75em 1.6em;
+  border: 1px solid var(--terracotta);
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: #fff;
+  font: 500 var(--taille-petit) / 1 var(--police-texte);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--duree) var(--easing-doux);
+}
+
+.bouton:hover {
+  background: var(--terracotta-fonce);
+}
+
+.bouton--contour {
+  background: transparent;
+  color: var(--terracotta-fonce);
+}
+
+.bouton--contour:hover {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+/* Wordmark typographique (en attendant le logo vectoriel) */
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--noir-doux);
+}
+
+.wordmark__nom {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  font-size: 1.35rem;
+}
+
+.wordmark__signature {
+  font-family: var(--police-signature);
+  font-size: 1.1rem;
+  color: var(--terracotta);
+  margin-top: -0.15em;
+}
+
+/* Un numéro de téléphone ne se coupe jamais en deux lignes */
+a[href^='tel:'] {
+  white-space: nowrap;
+}
