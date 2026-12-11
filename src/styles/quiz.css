@@ -1,18 +1,217 @@
 /* ==========================================================
-   4. Questionnaire « Quel soin pour moi ? » (complété à l'étape 3)
+   4. Questionnaire « Quel soin pour moi ? »
    ========================================================== */
+.quiz__chapo {
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto var(--espace-m);
+}
+
 .quiz__cadre {
   max-width: 760px;
+  min-height: 420px;
   margin-inline: auto;
-  padding: var(--espace-m);
+  padding: var(--espace-m) clamp(1rem, 4vw, 2.5rem);
   border: 1px solid var(--or-clair);
   border-radius: var(--rayon);
   background: var(--ivoire);
+  box-shadow: var(--ombre-douce);
+}
+
+/* Barre de progression dorée */
+.quiz__progression {
+  height: 3px;
+  margin-bottom: 1rem;
+  background: rgb(198 161 91 / 0.2);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.quiz__progression span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--or-clair), var(--or));
+  transition: width 0.6s var(--easing-doux);
+}
+
+.quiz__compteur {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
   text-align: center;
 }
 
-.quiz__attente {
+.quiz__question {
   margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quiz__question legend {
+  width: 100%;
+  padding: 0;
+}
+
+.quiz__question h3,
+.quiz__resultat h3 {
+  margin: 0.25rem 0 1.25rem;
+  text-align: center;
+  font-size: var(--taille-h3);
+}
+
+.quiz__question h3:focus,
+.quiz__resultat h3:focus {
+  outline: none;
+}
+
+/* Grosses cartes cliquables */
+.quiz__choix {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.quiz__carte {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 60px;
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--or-clair);
+  border-radius: var(--rayon);
+  background: #fff;
+  font: inherit;
+  color: var(--noir-doux);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s var(--easing-doux);
+}
+
+.quiz__carte:hover {
+  border-color: var(--or);
+  background: var(--creme);
+}
+
+.quiz__carte:active {
+  transform: scale(0.98);
+}
+
+.quiz__carte.est-choisi {
+  border-color: var(--terracotta);
+  box-shadow: inset 0 0 0 1px var(--terracotta);
+}
+
+.quiz__carte-libelle {
+  font-weight: 500;
+}
+
+.quiz__carte-detail {
+  font-size: var(--taille-petit);
   color: var(--texte-doux);
-  font-style: italic;
+}
+
+@media (min-width: 600px) {
+  .quiz__choix {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.quiz__retour {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--taille-petit);
+  color: var(--terracotta-fonce);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+/* Résultat */
+.quiz__resultat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.quiz__resultat .surtitre {
+  margin-top: 0.5rem;
+}
+
+.quiz__resultat h3 {
+  margin-bottom: 0.5rem;
+  max-width: 24ch;
+  text-wrap: balance;
+}
+
+.quiz__resultat-infos {
+  font-family: var(--police-titre);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--noir-doux);
+}
+
+.quiz__message,
+.quiz__complement {
+  max-width: 34rem;
+  color: var(--texte-doux);
+}
+
+.quiz__complement {
+  padding: 0.6rem 1rem;
+  border: 1px dashed var(--or);
+  border-radius: var(--rayon);
+  font-size: var(--taille-petit);
+}
+
+.quiz__consigne {
+  margin-top: 0.75rem;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+}
+
+.quiz__alternatives {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--or-clair);
+}
+
+.quiz__alternatives-titre {
+  margin: 0;
+  font-size: var(--taille-petit);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta-fonce);
+}
+
+.alternative {
+  padding: 0.75rem 1rem;
+  background: var(--creme);
+  border-radius: var(--rayon);
+}
+
+.alternative__nom {
+  margin: 0;
+  font-weight: 500;
+}
+
+.alternative__infos {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--texte-doux);
+}
+
+.quiz__actions-fin {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }

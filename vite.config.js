@@ -75,6 +75,8 @@ export default defineConfig(({ command }) => {
     base,
     plugins: [donneesDansLeHtml(base)],
     server: { port: 5173 },
+    // Tests unitaires (npm test) : uniquement les fichiers *.test.js
+    test: { include: ['tests/**/*.test.js'] },
     build: {
       rollupOptions: {
         input: {

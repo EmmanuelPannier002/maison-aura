@@ -49,6 +49,16 @@ npm run test:debordement
 ```
 Vérifie qu'aucune largeur d'écran (de 320 à 1920 px) ne fait apparaître de défilement horizontal.
 
+```bash
+npm test
+```
+Teste le questionnaire « Quel soin pour moi ? » : chaque combinaison de réponses doit donner une prestation existante avec un lien Planity.
+
+```bash
+npm run test:navigateur
+```
+Teste le questionnaire dans un vrai navigateur (souris, clavier, téléphone) et le débordement.
+
 ## Photos
 
 Les photos d'origine sont dans `public/images/`. Pour en ajouter une : la déposer dans ce dossier, puis la déclarer dans `src/data/images.js` (taille + texte alternatif). Les versions allégées sont fabriquées automatiquement au lancement.

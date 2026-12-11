@@ -30,8 +30,10 @@ import { remplirContenus } from './js/contenu.js';
 import { activerMenu } from './js/menu.js';
 import { afficherPrestations } from './js/prestations.js';
 import { afficherHoraires } from './js/horaires.js';
+import { activerQuiz } from './js/quiz.js';
 
 remplirContenus();
 afficherPrestations(document.querySelector('#liste-prestations'));
 afficherHoraires(document.querySelector('#liste-horaires'));
 activerMenu();
+activerQuiz(document.querySelector('#quiz-cadre'));
