@@ -58,10 +58,11 @@ function donneesDansLeHtml(base) {
   return {
     name: 'donnees-dans-le-html',
     transformIndexHtml(html) {
-      const url = `https://example.github.io${base}`; // À COMPLÉTER : adresse définitive du site
+      const url = `https://emmanuelpannier002.github.io${base}`; // adresse de la démo (à changer pour le domaine définitif)
       return html
         .replace(/<photo-maison([^>]*)><\/photo-maison>/g, (_, attributs) => balisePicture(attributs, base))
         .replaceAll('%PRELOAD_FACADE%', srcset('facade', 'avif', base))
+        .replaceAll('%URL%', url)
         .replaceAll('%BASE%', base)
         .replaceAll('%ADRESSE%', adresseComplete())
         .replace('%FICHE_GOOGLE%', JSON.stringify(ficheGoogle(url)));

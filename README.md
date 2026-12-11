@@ -94,6 +94,19 @@ Le référencement (SEO) est volontairement bas : la démo est non indexée (`no
 
 Les photos d'origine sont dans `public/images/`. Pour en ajouter une : la déposer dans ce dossier, puis la déclarer dans `src/data/images.js` (taille + texte alternatif). Les versions allégées sont fabriquées automatiquement au lancement.
 
-## Déployer
+## Mettre en ligne (GitHub Pages)
 
-Section à compléter à l'étape 8 (GitHub Pages).
+Le site est publié automatiquement à chaque envoi sur GitHub :
+
+```bash
+git add -A
+git commit -m "Ce que j'ai changé"
+git push
+```
+
+GitHub vérifie (tests), fabrique le site et le publie en 2 à 3 minutes
+(suivi dans l'onglet **Actions** du dépôt). Adresse de la démo :
+https://emmanuelpannier002.github.io/maison-aura/
+
+⚠️ Le dépôt est **public** (compte GitHub gratuit) : tout ce qui y est envoyé est visible de tous.
+Au lancement officiel : retirer `noindex` (index.html) et `Disallow: /` (public/robots.txt).
