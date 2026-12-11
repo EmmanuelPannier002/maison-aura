@@ -147,7 +147,7 @@
   position: absolute;
   inset: -2.5rem -3rem;
   z-index: -1;
-  background: radial-gradient(closest-side, rgb(250 246 241 / 0.92), rgb(250 246 241 / 0.6) 60%, transparent);
+  background: radial-gradient(closest-side, rgb(250 246 241 / 0.95), rgb(250 246 241 / 0.82) 65%, transparent);
   pointer-events: none;
 }
 .intro[data-fond='sombre'].intro--3d .intro__contenu::before {

@@ -139,62 +139,85 @@ const fragmentPhoto = /* glsl */ `
   }
 `.replace(/liseré/g, 'lisere');
 
-// ---------- Rubans : ondulent, puis se rejoignent en un seul fil ----------
-function materiauRuban(uniformesCommuns, phase, decalage) {
-  const materiau = new MeshStandardMaterial({ color: OR, metalness: 1, roughness: 0.32, envMapIntensity: 1.25 });
+// ---------- Rubans : trois grandes ondulations, derrière l'arche, puis un seul fil ----------
+// Ils sont dessinés dans leur propre calque, avec une caméra fixe : quelle que soit la
+// position de la caméra principale, ils entrent par le haut de l'écran et sortent par le bas.
+// Aucune extrémité n'est donc visible ; par sécurité, les bouts sont en plus effilés et fondus.
+function materiauRuban(uniformesCommuns, rayonPropre, decalage) {
+  const materiau = new MeshStandardMaterial({ color: OR, metalness: 1, roughness: 0.3, envMapIntensity: 1.3, transparent: true });
   materiau.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniformesCommuns, { uPhase: { value: phase }, uDecalage: { value: decalage } });
+    Object.assign(shader.uniforms, uniformesCommuns, { uRayonPropre: { value: rayonPropre }, uDecalage: { value: decalage } });
     shader.vertexShader = shader.vertexShader
       .replace(
         '#include <common>',
         `#include <common>
         attribute vec3 aCentre;
         attribute vec3 aCible;
-        uniform float uTemps, uConvergence, uRayonCible, uPhase, uDecalage;`,
+        attribute float aU;
+        uniform float uTemps, uConvergence, uOuverture, uGlisse, uRayonCible, uRayonRuban, uRayonPropre, uDecalage, uDemiL, uDemiH;
+        varying float vFondu;`,
       )
       .replace(
         '#include <begin_vertex>',
-        `vec3 transformed = position;
-        vec3 ondule = vec3(sin(position.z * 0.7 + uTemps * 0.45 + uPhase) * 0.07, cos(position.z * 0.55 + uTemps * 0.35 + uPhase * 1.7) * 0.06, 0.0);
-        float conv = clamp(uConvergence * 1.25 - uDecalage, 0.0, 1.0);
+        `// effilé sur les 15 % de chaque bout
+        float effile = smoothstep(0.0, 0.15, aU) * (1.0 - smoothstep(0.85, 1.0, aU));
+        vFondu = effile;
+        float conv = clamp(uConvergence * 1.2 - uDecalage, 0.0, 1.0);
         conv = conv * conv * (3.0 - 2.0 * conv);
-        vec3 cible = aCible + (position - aCentre) * uRayonCible;
-        transformed = mix(position + ondule * (1.0 - conv), cible, conv);`,
+        // une même houle pour les trois rubans : ils ondulent ensemble, sans se croiser
+        float yn = aCentre.y / uDemiH;
+        vec3 centre = aCentre;
+        centre.x = centre.x * uOuverture + uGlisse * uDemiL + sin(yn * 2.1 + uTemps * 0.45) * uDemiL * 0.045;
+        centre.z += sin(yn * 1.6 + uTemps * 0.35) * 0.18;
+        vec3 section = (position - aCentre) * effile;
+        vec3 ruban = centre + section;
+        vec3 fil = aCible + section * (uRayonCible / (uRayonRuban * uRayonPropre));
+        vec3 transformed = mix(ruban, fil, conv);`,
       );
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying float vFondu;`)
+      .replace('#include <opaque_fragment>', `#include <opaque_fragment>
+        gl_FragColor.a *= vFondu;`);
   };
   return materiau;
 }
 
-// Tube le long d'une courbe, avec pour chaque sommet : le point de la courbe (aCentre)
-// et le point correspondant du fil final (aCible)
+// Tube le long d'une courbe, avec pour chaque sommet : sa position le long du ruban (aU),
+// le point de la courbe (aCentre) et le point correspondant du fil final (aCible)
 function tubeRuban(courbe, cibleA, segments, rayon) {
-  const geometrie = new TubeGeometry(courbe, segments, rayon, 6, false);
+  const geometrie = new TubeGeometry(courbe, segments, rayon, 10, false);
   const n = geometrie.attributes.position.count;
   const centres = new Float32Array(n * 3);
   const cibles = new Float32Array(n * 3);
-  const radial = 7; // 6 côtés + 1
+  const us = new Float32Array(n);
+  const radial = 11; // 10 côtés + 1
   const p = new Vector3();
   for (let i = 0; i <= segments; i++) {
     const u = i / segments;
     courbe.getPointAt(u, p);
     const c = cibleA(u);
     for (let j = 0; j < radial; j++) {
-      const k = (i * radial + j) * 3;
-      centres.set([p.x, p.y, p.z], k);
-      cibles.set([c.x, c.y, c.z], k);
+      const k = i * radial + j;
+      centres.set([p.x, p.y, p.z], k * 3);
+      cibles.set([c.x, c.y, c.z], k * 3);
+      us[k] = u;
     }
   }
   geometrie.setAttribute('aCentre', new BufferAttribute(centres, 3));
   geometrie.setAttribute('aCible', new BufferAttribute(cibles, 3));
+  geometrie.setAttribute('aU', new BufferAttribute(us, 1));
   return geometrie;
 }
 
 // ---------- Brins de pampa (dessinés une fois dans un petit canevas) ----------
 function texturePampa() {
   const toile = document.createElement('canvas');
-  toile.width = 128;
-  toile.height = 256;
+  // dessiné 4 fois plus grand (512 × 1024) : toujours au moins 2 fois sa taille à l'écran
+  toile.width = 512;
+  toile.height = 1024;
   const g = toile.getContext('2d');
+  g.scale(4, 4);
   g.lineCap = 'round';
   const tige = (t) => [64 + Math.sin(t * 2.4) * 10 * t, 250 - t * 232];
   g.strokeStyle = 'rgba(236, 210, 150, 0.9)';
@@ -217,7 +240,11 @@ function texturePampa() {
     g.quadraticCurveTo(x + Math.cos(angle) * longueur * 0.5, y + Math.sin(angle) * longueur * 0.3, x + Math.cos(angle) * longueur, y + Math.sin(angle) * longueur);
     g.stroke();
   }
-  return new CanvasTexture(toile);
+  const texture = new CanvasTexture(toile);
+  texture.premultiplyAlpha = true; // pas de liseré sombre autour des brins
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  return texture;
 }
 
 // ---------- Où regarde-t-on ? Souris, inclinaison du téléphone, sinon mouvement lent ----------
@@ -292,6 +319,7 @@ async function construire(section, { repli, force }) {
   }
   scene3d.prepend(toile);
   rendu.setClearColor(0x000000, 0);
+  rendu.autoClear = false; // deux calques : les rubans, puis la scène
   rendu.toneMapping = NeutralToneMapping;
   let ratioPixels = Math.min(devicePixelRatio, mobile ? 1.5 : 2);
   rendu.setPixelRatio(ratioPixels);
@@ -347,23 +375,44 @@ async function construire(section, { repli, force }) {
     depthWrite: false,
   });
   const materiauArche = new MeshStandardMaterial({ color: OR, metalness: 1, roughness: 0.28, envMapIntensity: 1.3 });
-  const uniformesRubans = { uTemps: { value: 0 }, uConvergence: { value: 0 }, uRayonCible: { value: 0.2 } };
-  const materiauxRubans = [0, 1, 2, 3].map((i) => materiauRuban(uniformesRubans, i * 1.9, i * 0.07));
+  // Rubans : calque à part, dessiné avant la scène (donc toujours derrière l'arche et la photo)
+  const sceneRubans = new Scene();
+  sceneRubans.environment = scene.environment;
+  const cameraRubans = new PerspectiveCamera(FOV, 1, 0.05, 30);
+  const groupeRubans = new Group();
+  sceneRubans.add(groupeRubans);
+  const uniformesRubans = {
+    uTemps: { value: 0 },
+    uConvergence: { value: 0 },
+    uOuverture: { value: 1 },
+    uGlisse: { value: 0 },
+    uRayonCible: { value: 0.001 },
+    uRayonRuban: { value: 0.01 },
+    uDemiL: { value: 1 },
+    uDemiH: { value: 1 },
+  };
+  // épaisseur commune, à peine différente d'un ruban à l'autre ; le ruban du centre rejoint le fil en premier
+  const RAYONS = [1.04, 1, 0.96];
+  const materiauxRubans = RAYONS.map((r, i) => materiauRuban(uniformesRubans, r, i === 1 ? 0 : 0.08));
   const texPampa = texturePampa();
-  const materiauPampa = new MeshBasicMaterial({ color: new Color('#b48a45'), map: texPampa, transparent: true, depthWrite: false, opacity: 0.55, side: DoubleSide, toneMapped: false });
+  texPampa.anisotropy = rendu.capabilities.getMaxAnisotropy();
+  const materiauPampa = new MeshBasicMaterial({ color: new Color('#b48a45'), map: texPampa, transparent: true, premultipliedAlpha: true, depthWrite: false, opacity: 0.55, side: DoubleSide, toneMapped: false });
 
   // Tout ce qui dépend de la taille de l'écran est (re)fabriqué ici
   const groupe = new Group();
   scene.add(groupe);
   let geo = null; // mesures de la scène
+  let glisseDepart = 0;
   let pampa = null;
   let nombrePampa = mobile ? 40 : 52;
   const instances = [];
 
   function vider() {
-    for (const enfant of [...groupe.children]) {
-      enfant.geometry?.dispose();
-      groupe.remove(enfant);
+    for (const g of [groupe, groupeRubans]) {
+      for (const enfant of [...g.children]) {
+        enfant.geometry?.dispose();
+        g.remove(enfant);
+      }
     }
     pampa = null;
   }
@@ -377,6 +426,8 @@ async function construire(section, { repli, force }) {
     rendu.setSize(L, H, false);
     camera.aspect = L / H;
     camera.updateProjectionMatrix();
+    cameraRubans.aspect = L / H;
+    cameraRubans.updateProjectionMatrix();
 
     // Pixels de la page → unités de la scène, dans le plan de l'arche (z = 0)
     const k = (2 * Z0 * TAN) / H;
@@ -420,42 +471,37 @@ async function construire(section, { repli, force }) {
       fin: new Vector3(cx, centreY, zFin),
     };
 
-    // Le fil final : vertical, au centre de l'écran, de la mi-hauteur jusqu'en dessous du bord bas
-    const distanceFil = 2.4;
-    const zFil = zFin - distanceFil;
-    const hvFil = distanceFil * TAN;
-    const pixelsParUnite = H / (2 * hvFil);
-    const rayonRuban = 0.0065;
-    uniformesRubans.uRayonCible.value = 0.8 / pixelsParUnite / rayonRuban; // ≈ 1,6 px d'épaisseur, comme le fil de la page
-    const cibleFil = (u) => new Vector3(cx, centreY + hvFil * 0.02 - u * hvFil * 1.6, zFil);
-
-    // Quatre rubans, de part et d'autre du trajet de la caméra, inspirés des lignes des vitres
-    const spec = [
-      { cote: -1, hauteur: 0.55, ecart: 0.9 },
-      { cote: 1, hauteur: 0.25, ecart: 1.1 },
-      { cote: -1, hauteur: -0.45, ecart: 1.4 },
-      { cote: 1, hauteur: -0.7, ecart: 0.75 },
-    ];
-    const etroit = Math.min(1, Math.sqrt(L / H / 1.4)); // écran en portrait : rubans plus rapprochés
-    spec.forEach(({ cote, hauteur, ecart }, i) => {
+    // Les trois rubans, à distance D devant leur caméra. En unités de l'écran à cette distance :
+    // demi-hauteur dH, demi-largeur dL. Ils vont de 1,6 dH (au-dessus du bord haut)
+    // à −1,6 dH (sous le bord bas) : leurs extrémités ne sont jamais à l'écran.
+    const D = 5;
+    const dH = D * TAN;
+    const dL = dH * (L / H);
+    const pixelsParUnite = H / (2 * dH);
+    const rayonRuban = (mobile ? 1.9 : 2.6) / pixelsParUnite; // ≈ 4 à 5 px d'épaisseur
+    uniformesRubans.uRayonCible.value = 0.8 / pixelsParUnite; // le fil final : ≈ 1,6 px, comme le fil de la page
+    uniformesRubans.uRayonRuban.value = rayonRuban;
+    uniformesRubans.uDemiL.value = dL;
+    uniformesRubans.uDemiH.value = dH;
+    const HORS = 1.6; // l'effilement (15 % de chaque bout) commence lui aussi hors de l'écran
+    // le fil final : vertical, au centre, du haut au bas de l'écran (le fil de la page part de là)
+    const cibleFil = (u) => new Vector3(0, dH * (HORS - 2 * HORS * u), -D);
+    const portrait = L < H;
+    const ecart = portrait ? 0.6 : 0.5; // distance entre deux rubans (en demi-largeurs)
+    const ampleur = portrait ? 0.62 : 0.3; // grandes ondulations souples, comme les lignes de la vitrine
+    // au départ, les rubans entourent l'arche (sur ordinateur, elle est à droite du titre)
+    glisseDepart = portrait ? 0 : ((a.left - s.left + a.width / 2) / L) * 2 - 1;
+    RAYONS.forEach((r, i) => {
       const points = [];
-      for (let j = 0; j <= 7; j++) {
-        const z = 8.5 - j * 2.3;
-        const t = borner((Z0 - z) / (Z0 - zFin));
-        const ax = melange(0, cx, Math.min(1, t * 1.6));
-        const ay = melange(0, centreY, t);
-        // plus large devant l'arche ; derrière, les rubans se resserrent vers le centre de l'écran
-        const ouverture = (0.6 + Math.max(0, z) * 0.12 + Math.max(0, -z) * 0.02) * etroit;
-        points.push(
-          new Vector3(
-            ax + cote * ecart * ouverture * (0.8 + 0.35 * Math.sin(j * 1.3 + i)) + (z > -1.5 && z < 3.5 ? cote * W * 0.8 : 0), // s'écarte pour ne pas masquer la photo
-            ay + hauteur * ouverture * 1.6 + Math.cos(j * 0.9 + i * 2.1) * 0.35,
-            z,
-          ),
-        );
+      for (let j = 0; j <= 30; j++) {
+        const u = j / 30;
+        const v = (1.25 - HORS + 2 * HORS * u) / 2.5; // 0 en haut de l'écran visible, 1 en bas (à peu près)
+        const base = (i - 1) * ecart + (portrait ? 0.2 : 0.32) * (v - 0.5); // légère diagonale commune
+        const onde = Math.sin(v * Math.PI * (portrait ? 1.7 : 1.9) + 0.6 + i * 0.3) * ampleur;
+        points.push(new Vector3((base + onde) * dL, dH * (HORS - 2 * HORS * u), -D + Math.sin(u * Math.PI) * Math.sin(u * 5 + i) * 0.5));
       }
       const courbeRuban = new CatmullRomCurve3(points, false, 'centripetal');
-      groupe.add(new Mesh(tubeRuban(courbeRuban, cibleFil, 260, rayonRuban), materiauxRubans[i]));
+      groupeRubans.add(new Mesh(tubeRuban(courbeRuban, cibleFil, 320, rayonRuban * r), materiauxRubans[i]));
     });
 
     // Brins de pampa : autour du trajet, jamais devant la photo au départ
@@ -463,14 +509,18 @@ async function construire(section, { repli, force }) {
     instances.length = 0;
     let graine = 11;
     const hasard = () => ((graine = (graine * 16807) % 2147483647) / 2147483647);
-    while (instances.length < 80) {
+    let essais = 0;
+    while (instances.length < 80 && essais++ < 5000) {
       const z = -5 + hasard() * 12;
       const t = borner((Z0 - z) / (Z0 - zFin));
       const x = melange(0, cx, t) + (hasard() * 2 - 1) * (2.2 + Math.abs(z) * 0.35);
       const y = melange(0, centreY, t) + (hasard() * 2 - 1) * (1.6 + Math.abs(z) * 0.25);
       const devantPhoto = Math.abs(x - cx) < W * 0.7 && y > bas - 0.3 && y < bas + Ha + 0.3 && z > -0.5;
-      if (devantPhoto) continue;
-      instances.push({ x, y, z, taille: 0.6 + hasard() * 0.9, angle: (hasard() - 0.5) * 1.2, vitesse: 0.15 + hasard() * 0.3, phase: hasard() * 6.28 });
+      const trajetX = melange(0, cx, t);
+      const trajetY = melange(0, centreY, t);
+      const tropPres = z > zFin - 1 && Math.hypot(x - trajetX, y - trajetY) < 2;
+      if (devantPhoto || tropPres) continue;
+      instances.push({ x, y, z, taille: 0.6 + hasard() * 0.6, angle: (hasard() - 0.5) * 1.2, vitesse: 0.15 + hasard() * 0.3, phase: hasard() * 6.28 });
     }
     pampa.count = nombrePampa;
     groupe.add(pampa);
@@ -509,6 +559,9 @@ async function construire(section, { repli, force }) {
     uniformesPhoto.uRegard.value.copy(r);
     uniformesRubans.uTemps.value = t;
     uniformesRubans.uConvergence.value = e.convergence;
+    uniformesRubans.uGlisse.value = glisseDepart * (1 - e.recul);
+    uniformesRubans.uOuverture.value = 1 + 0.22 * e.approche * (1 - e.convergence); // s'écartent quand on franchit l'arche
+    cameraRubans.position.set(r.x * 0.05 * calme, -r.y * 0.03 * calme, 0);
 
     // Brins de pampa qui dérivent doucement (et s'effacent quand le fil se forme)
     if (pampa) {
@@ -524,6 +577,9 @@ async function construire(section, { repli, force }) {
       materiauPampa.opacity = 0.55 * (1 - e.convergence * 0.85);
     }
 
+    rendu.clear();
+    rendu.render(sceneRubans, cameraRubans);
+    rendu.clearDepth();
     rendu.render(scene, camera);
 
     // Textes HTML par-dessus : titre, « Faites défiler », « Bienvenue » au-dessus de l'arche
@@ -554,6 +610,7 @@ async function construire(section, { repli, force }) {
   // --- Mise en route
   mesurer();
   mesurerDefilement();
+  rendu.compile(sceneRubans, cameraRubans);
   rendu.compile(scene, camera);
   rendre(performance.now());
   section.classList.add('intro--3d');
