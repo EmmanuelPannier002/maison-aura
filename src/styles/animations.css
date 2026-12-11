@@ -13,6 +13,7 @@ main {
   pointer-events: none;
   overflow: visible;
   max-width: none;
+  will-change: transform; /* sa propre couche : le défilement ne redessine pas la page */
 }
 
 .fil-dore__trace {
@@ -25,8 +26,23 @@ main {
 
 .fil-dore__pointe {
   fill: var(--or-clair);
-  filter: drop-shadow(0 0 5px rgb(227 203 146 / 0.9));
+}
+
+.fil-dore__pointe,
+.fil-dore__halo {
+  opacity: 0;
   transition: opacity 0.3s;
+}
+.fil-dore--pointe .fil-dore__pointe,
+.fil-dore--pointe .fil-dore__halo {
+  opacity: 1;
+}
+
+/* Les blocs colorés passent devant le fil */
+.avis,
+.offrir {
+  position: relative;
+  z-index: 1;
 }
 
 /* Reflet doré qui traverse les boutons : au survol (souris) ou à l'appui (tactile) */

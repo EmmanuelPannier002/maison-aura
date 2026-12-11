@@ -75,3 +75,34 @@ test('fil doré : mesure avec processeur ralenti ×4', async ({ page, context },
   console.log(`FLUIDITÉ DU FIL (CPU ×4) : ${resume}`);
   info.annotations.push({ type: 'fluidité CPU ×4', description: resume });
 });
+
+// Le tracé ne passe jamais sur le contenu des sections (seulement dans les marges et les espaces vides).
+// Les blocs colorés (avis, carte cadeau) passent devant le fil : il peut glisser derrière eux.
+for (const [largeur, hauteur] of [[1280, 800], [1440, 900], [1920, 1080]]) {
+  test(`fil doré : ne touche aucun contenu (${largeur}×${hauteur})`, async ({ page }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
+    await page.emulateMedia({ reducedMotion: 'reduce' }); // tracé complet, sans animation
+    await page.goto('/?intro=fixe');
+    await page.waitForTimeout(1500);
+    const touches = await page.evaluate(() => {
+      const blocs = [...document.querySelectorAll('main > section.section:not(.avis):not(.offrir) > *')]
+        .filter((el) => el.getClientRects().length)
+        .map((el) => ({ nom: `${el.parentElement.id || el.parentElement.className} > ${el.className}`, b: el.getBoundingClientRect() }));
+      const traces = [...document.querySelectorAll('.fil-dore__trace')];
+      if (!traces.length) return ['aucun fil trouvé'];
+      const res = [];
+      for (const trace of traces) {
+        const m = trace.getScreenCTM();
+        const L = trace.getTotalLength();
+        for (let l = 0; l <= L; l += 4) {
+          const p = trace.getPointAtLength(l).matrixTransform(m);
+          for (const { nom, b } of blocs) {
+            if (p.x > b.left + 1 && p.x < b.right - 1 && p.y > b.top + 1 && p.y < b.bottom - 1) res.push(`${nom} @ (${p.x.toFixed(0)}, ${(p.y + scrollY).toFixed(0)})`);
+          }
+        }
+      }
+      return [...new Set(res.map((r) => r.split(' @')[0]))].map((n) => `${n} : ${res.filter((r) => r.startsWith(n)).length} points, ex. ${res.find((r) => r.startsWith(n))}`);
+    });
+    expect(touches).toEqual([]);
+  });
+}

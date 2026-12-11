@@ -4,17 +4,24 @@ import { test, expect } from '@playwright/test';
 const versLeBas = (page, fraction) =>
   page.evaluate((f) => window.scrollTo({ top: document.body.scrollHeight * f, behavior: 'instant' }), fraction);
 
-// Part du fil doré déjà tracée (0 à 1)
+// Part du fil doré déjà tracée (0 à 1), tous segments confondus
 const partTracee = (page) =>
   page.evaluate(() => {
-    const t = document.querySelector('.fil-dore__trace');
-    return 1 - parseFloat(t.style.strokeDashoffset) / t.getTotalLength();
+    let total = 0;
+    let trace = 0;
+    for (const t of document.querySelectorAll('.fil-dore__trace')) {
+      const L = t.getTotalLength();
+      total += L;
+      trace += L - (parseFloat(t.style.strokeDashoffset) || 0);
+    }
+    return trace / total;
   });
 
 test('ordinateur : le fil doré se trace au fil du défilement', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/?intro=simple');
   await expect(page.locator('.fil-dore')).toHaveCount(1);
+  expect(await page.locator('.fil-dore__trace').count()).toBeGreaterThan(3); // découpé en segments
   expect(await partTracee(page)).toBeLessThan(0.02);
   await versLeBas(page, 0.45);
   await page.waitForTimeout(900);
