@@ -5,6 +5,8 @@
 // ==========================================================
 
 import { salon, adresseComplete, lienGoogleMaps, lienApplePlans } from '../data/salon.js';
+import { balisePhoto, nomPhotoEquipe, photoDisponible } from '../data/images.js';
+import { photoAVenir } from './photo-a-venir.js';
 import {
   prestations,
   TEXTURES,
@@ -33,6 +35,7 @@ const TEXTES = {
   telephone: salon.telephone,
   instagram: salon.instagram.compte,
   note: salon.notePlanity.note,
+  'nombre-avis': `${salon.notePlanity.nombreAvis} avis`,
   'mention-tarifs': MENTION_TARIFS,
   'autre-nom': salon.autreSalon.nom,
   'autre-adresse': adresseComplete(salon.autreSalon.adresse).replaceAll('-', '\u2011'), // trait d'union insécable
@@ -139,17 +142,28 @@ function afficherOngletsHeadSpa(cible) {
   });
 }
 
-// --- Équipe : prénom + photo (placeholder tant qu'il n'y en a pas) ----------
+// --- Équipe : prénom + photo (« Photo à venir » tant qu'il n'y en a pas) ------
+// La photo est trouvée toute seule si public/images/equipe-<prénom>.jpg existe
+// (ou si « photo » est renseigné dans salon.js).
+function photoMembre(m) {
+  const nom = m.photo || nomPhotoEquipe(m.prenom);
+  if (photoDisponible(nom)) {
+    return balisePhoto(nom, {
+      base: import.meta.env.BASE_URL,
+      classe: 'photo-arche membre__photo',
+      sizes: '(min-width: 768px) 180px, 45vw',
+      alt: `Portrait de ${echapper(m.prenom)}`,
+    });
+  }
+  return photoAVenir(`Photo de ${m.prenom} à venir`, 'membre__photo');
+}
+
 function afficherEquipe(cible) {
   if (!cible) return;
   cible.innerHTML = salon.equipe
     .map(
       (m) => `<li class="membre">
-        ${
-          m.photo
-            ? `<img class="membre__photo" src="${echapper(m.photo)}" alt="${echapper(m.prenom)}" loading="lazy" />`
-            : `<div class="photo-a-venir membre__photo" role="img" aria-label="Photo de ${echapper(m.prenom)} à venir"><span>Photo à venir</span></div>`
-        }
+        ${photoMembre(m)}
         <h3 class="membre__prenom">${echapper(m.prenom)}</h3>
         ${m.role ? `<p class="membre__role">${echapper(m.role)}</p>` : ''}
         ${m.bio ? `<p class="membre__bio">${echapper(m.bio)}</p>` : ''}
@@ -159,12 +173,29 @@ function afficherEquipe(cible) {
 }
 
 // --- Avis : n'apparaissent que s'il y a de vrais avis dans salon.js --------
+export function extrait(texte, max = 200) {
+  const t = String(texte).trim();
+  if (t.length <= max) return t;
+  return `${t.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+}
+
+const formatDateAvis = (iso) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+
 function afficherAvis(cible) {
   if (!cible || salon.avis.length === 0) return;
   cible.innerHTML = salon.avis
-    .map((a) => `<li class="avis__carte"><blockquote><p>${echapper(a.texte)}</p></blockquote><p class="avis__auteur">${echapper(a.prenom)}</p></li>`)
+    .slice(0, 3)
+    .map(
+      (a) => `<li class="avis__carte">
+        <p class="avis__etoiles" aria-hidden="true">★★★★★</p>
+        <blockquote><p>« ${echapper(extrait(a.texte))} »</p></blockquote>
+        <p class="avis__auteur">${echapper(a.prenom)}${a.date ? ` · <time datetime="${echapper(a.date)}">${formatDateAvis(a.date)}</time>` : ''}</p>
+      </li>`,
+    )
     .join('');
   cible.hidden = false;
+  cible.closest('.avis')?.classList.add('avis--avec-temoignages');
 }
 
 // --- Professionnelles sous le même toit (masquées tant que non confirmées) --

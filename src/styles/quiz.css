@@ -215,3 +215,10 @@
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+/* Ordinateur : les réponses tiennent sur deux lignes, pas besoin de réserver autant de hauteur */
+@media (min-width: 768px) {
+  .quiz__cadre {
+    min-height: 300px;
+  }
+}

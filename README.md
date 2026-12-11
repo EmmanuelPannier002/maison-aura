@@ -90,9 +90,42 @@ Arrêter : Ctrl + C dans le terminal.
 
 Le référencement (SEO) est volontairement bas : la démo est non indexée (`noindex`), à retirer au lancement.
 
-## Photos
+## Remplacer les photos
 
-Les photos d'origine sont dans `public/images/`. Pour en ajouter une : la déposer dans ce dossier, puis la déclarer dans `src/data/images.js` (taille + texte alternatif). Les versions allégées sont fabriquées automatiquement au lancement.
+Les photos du site sont dans le dossier `public/images/`. Pour mettre une meilleure version (ou ajouter une photo de l'équipe), il suffit de déposer le fichier **avec le bon nom** : tout le reste se fait tout seul.
+
+**1. Choisir le bon nom de fichier**
+
+| Où sur le site | Nom du fichier |
+|---|---|
+| Façade (intro, partage sur les réseaux) | `facade` |
+| Accueil / boutique | `accueil-boutique` |
+| Miroirs en arche (espace coiffage) | `interieur-miroirs` |
+| Bacs à shampoing / Head Spa | `bacs-shampoing` |
+| Véranda | `veranda-salon` |
+| Carte « Spécialiste bouclés & crépus » | `signature-textures` |
+| Carte « Colorimétrie Signature » | `signature-colorimetrie` |
+| L'équipe | `equipe-caecilie`, `equipe-nathalie`, `equipe-julie`, `equipe-maela`, `equipe-zelia` |
+
+L'extension peut être `.jpg`, `.jpeg`, `.png`, `.webp` ou `.heic` (photo d'iPhone, convertie automatiquement sur Mac). Exemple : `facade.jpg`, `equipe-julie.png`. Pour l'équipe : le prénom en minuscules, sans accent.
+
+**2. Déposer le fichier** dans `public/images/` (en remplaçant l'ancien s'il porte le même nom ; si l'ancienne version a une autre extension, supprimez-la ou laissez-la : la plus récente est utilisée).
+
+**3. Lancer la commande**
+
+```bash
+npm run images
+```
+
+Elle lit la vraie taille de chaque photo, fabrique les versions légères (AVIF et WebP, de 480 jusqu'à 2560 px de large, sans jamais agrandir une photo) et range le tout dans `public/images/generees/`. Elle est aussi lancée automatiquement par `npm run dev` et `npm run build`.
+
+**4. Vérifier** : `npm run dev`, puis ouvrez http://localhost:5173/. Le cadre « Photo à venir » a laissé place à la vraie photo, dans la même arche.
+
+À savoir :
+- Aucune taille n'est écrite à la main dans le code : une photo plus grande ou d'un autre format ne décale rien.
+- Les photos d'équipe sont recadrées en portrait (3 × 4) : préférez des photos où le visage est au centre.
+- Les meilleures photos sont les fichiers d'origine (appareil photo ou téléphone), pas des captures d'écran ni des photos « agrandies » par un outil.
+- Pour une nouvelle photo avec un autre nom, il faut aussi lui écrire un texte alternatif dans `src/data/images.js`.
 
 ## Mettre en ligne (GitHub Pages)
 

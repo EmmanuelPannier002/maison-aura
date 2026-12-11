@@ -1,57 +1,56 @@
 /* ==========================================================
-   8. L'équipe
+   8. L'équipe : petites arches, compactes
+   Téléphone : 3 par ligne (Caëcilie en premier) ; ordinateur : les 5 sur une ligne.
    ========================================================== */
 .equipe__liste {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.5rem 1rem;
-  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* la 2e ligne (2 personnes) reste centrée */
+  gap: 1.25rem 0.75rem;
+  max-width: 30rem;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
 .membre {
+  flex: 0 0 calc((100% - 1.5rem) / 3);
   text-align: center;
 }
 
 .membre__photo {
   width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: var(--rayon-arche);
-  margin-bottom: 0.75rem;
-}
-
-.membre__photo.photo-a-venir span {
-  font-size: 1rem;
+  margin-bottom: 0.6rem;
 }
 
 .membre__prenom {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.25rem;
 }
 
 .membre__role {
-  margin: 0;
-  font-size: var(--taille-petit);
-  letter-spacing: 0.1em;
+  margin: 0.1rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--terracotta-fonce);
 }
 
-/* Caëcilie (fondatrice) en premier, plus grande sur téléphone */
-.membre:first-child {
-  grid-column: 1 / -1;
-  width: min(100%, 190px);
-  justify-self: center;
+/* Caëcilie, fondatrice : liseré doré plus marqué */
+.membre:first-child .membre__photo {
+  box-shadow: inset 0 0 0 1.5px var(--or), 0 6px 18px rgb(198 161 91 / 0.22);
 }
 
 @media (min-width: 768px) {
   .equipe__liste {
-    grid-template-columns: repeat(5, 1fr);
+    flex-wrap: nowrap;
+    gap: 1.5rem;
+    max-width: none;
   }
-  .membre:first-child {
-    grid-column: auto;
-    width: 100%;
+  .membre {
+    flex: 0 1 165px; /* hauteur des arches ≈ 220 px */
+  }
+  .membre__prenom {
+    font-size: 1.4rem;
   }
 }

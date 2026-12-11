@@ -39,9 +39,16 @@
   object-fit: cover;
 }
 
+/* « Photo à venir » dans une carte : même taille et même haut d'arche que les vraies photos */
 .carte-arche__photo.photo-a-venir {
-  display: grid;
   aspect-ratio: 4 / 3;
+  border-radius: 0;
+  box-shadow: none;
+}
+.carte-arche__photo.photo-a-venir::before {
+  inset: 10px 10px 0;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
 }
 
 .carte-arche__corps {
@@ -85,9 +92,17 @@
     overflow: visible;
   }
 
+  /* photos moins hautes : les 4 cartes tiennent sur moins d'écran */
   .carte-arche__photo,
   .carte-arche__photo img,
   .carte-arche__photo.photo-a-venir {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 2 / 1;
   }
+}
+
+.carte-arche__photo.photo-a-venir .photo-a-venir__motif {
+  width: clamp(48px, 16%, 84px);
+}
+.carte-arche__photo.photo-a-venir .photo-a-venir__texte {
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.2rem);
 }

@@ -1,7 +1,8 @@
 // Configuration de Vite (le serveur de développement + l'outil de build).
 import { defineConfig } from 'vite';
 import { salon, adresseComplete } from './src/data/salon.js';
-import { srcset, IMAGES } from './src/data/images.js';
+import { srcset, srcSecours, balisePhoto, photoDisponible, IMAGES } from './src/data/images.js';
+import { photoAVenir } from './src/js/photo-a-venir.js';
 
 const JOURS_SCHEMA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -12,7 +13,7 @@ function ficheGoogle(url) {
     '@type': 'HairSalon',
     name: `${salon.nom} ${salon.signature}`,
     url,
-    image: `${url}images/facade.webp`,
+    image: `${url}${srcSecours('facade', '')}`,
     telephone: salon.telephoneLien.replace('tel:', ''),
     address: {
       '@type': 'PostalAddress',
@@ -35,22 +36,25 @@ function ficheGoogle(url) {
 
 // <photo-maison nom="facade" sizes="100vw" classe="…" prioritaire decoratif> devient une vraie balise <picture>
 // avec les versions AVIF + WebP de la photo (le navigateur choisit la plus adaptée).
+// <photo-maison nom="signature-textures" … a-venir="Photo de … à venir"> : tant que la photo
+// n'a pas été déposée, un cadre « Photo à venir » prend sa place.
 function balisePicture(attributs, base) {
   const lire = (nom) => attributs.match(new RegExp(`${nom}="([^"]*)"`))?.[1];
   const nom = lire('nom');
-  const image = IMAGES[nom];
-  if (!image) throw new Error(`Photo inconnue : ${nom}`);
-  const sizes = lire('sizes') ?? '100vw';
-  const classe = lire('classe');
-  const prioritaire = /\bprioritaire\b/.test(attributs);
-  // « decoratif » : photo d'ambiance déjà décrite ailleurs → texte alternatif vide
-  const alt = /\bdecoratif\b/.test(attributs) ? '' : image.alt;
-  const chargement = prioritaire ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
-  return `<picture${classe ? ` class="${classe}"` : ''}>`
-    + `<source type="image/avif" srcset="${srcset(nom, 'avif', base)}" sizes="${sizes}" />`
-    + `<source type="image/webp" srcset="${srcset(nom, 'webp', base)}" sizes="${sizes}" />`
-    + `<img src="${base}images/${nom}.webp" alt="${alt}" width="${image.largeur}" height="${image.hauteur}" ${chargement} />`
-    + `</picture>`;
+  const classe = lire('classe') ?? '';
+  const aVenir = lire('a-venir');
+  if (!photoDisponible(nom)) {
+    if (aVenir) return photoAVenir(aVenir, classe);
+    throw new Error(`Photo introuvable : public/images/${nom}.(jpg|png|webp)`);
+  }
+  return balisePhoto(nom, {
+    base,
+    classe,
+    sizes: lire('sizes') ?? '100vw',
+    prioritaire: /\bprioritaire\b/.test(attributs),
+    // « decoratif » : photo d'ambiance déjà décrite ailleurs → texte alternatif vide
+    alt: /\bdecoratif\b/.test(attributs) ? '' : undefined,
+  });
 }
 
 // Petit plugin maison : remplace les %MARQUEURS% de index.html par les vraies valeurs
@@ -63,6 +67,7 @@ function donneesDansLeHtml(base) {
         .replace(/<photo-maison([^>]*)><\/photo-maison>/g, (_, attributs) => balisePicture(attributs, base))
         .replaceAll('%PRELOAD_FACADE%', srcset('facade', 'avif', base))
         .replaceAll('%URL%', url)
+        .replaceAll('%IMAGE_PARTAGE%', srcSecours('facade', base).slice(base.length))
         .replaceAll('%BASE%', base)
         .replaceAll('%ADRESSE%', adresseComplete())
         .replace('%FICHE_GOOGLE%', JSON.stringify(ficheGoogle(url)));

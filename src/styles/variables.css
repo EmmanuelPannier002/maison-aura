@@ -47,6 +47,9 @@
   --espace-s: 1rem;
   --espace-m: clamp(1.5rem, 1.2rem + 1.5vw, 2.5rem);
   --espace-l: clamp(3rem, 2rem + 4vw, 6rem);
+  /* Haut et bas de chaque section : l'écart entre deux sections vaut le double
+     (≈ 80 px sur téléphone, 120 à 140 px sur ordinateur) */
+  --espace-section: clamp(2.5rem, 1.5rem + 2.5vw, 4.25rem);
   --largeur-max: 1200px;   /* conteneur de texte sur ordinateur */
 
   /* Formes */

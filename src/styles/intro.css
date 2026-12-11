@@ -140,6 +140,31 @@
   margin-top: var(--espace-m);
 }
 
+/* Téléphone : les deux boutons côte à côte dès 375 px, empilés en dessous */
+@media (max-width: 767px) {
+  .intro__actions {
+    flex-wrap: nowrap;
+    gap: 0.6rem;
+  }
+  .intro__actions .bouton {
+    flex: 0 1 auto;
+    padding-inline: 1.05em;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  /* L'indication « Faites défiler » n'apparaît pas sur téléphone : on récupère sa place */
+  .intro__defiler {
+    display: none !important;
+  }
+}
+
+@media (max-width: 374px) {
+  .intro__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .intro__defiler {
   position: absolute;
   left: 50%;
@@ -394,10 +419,14 @@
   }
   .intro__scene {
     min-height: 100svh;
-    padding-bottom: 6rem;
+    padding-bottom: 8rem; /* au moins 48 px entre les boutons et l'indication */
   }
   .avec-intro .intro__scene {
-    padding-bottom: 6rem;
+    padding-bottom: 8rem;
+  }
+  .intro__defiler {
+    font-size: 0.7rem;
+    color: rgb(241 228 207 / 0.7); /* discrète (l'opacité est pilotée par le JavaScript) */
   }
   .intro h1 {
     max-width: 19ch;
@@ -411,5 +440,14 @@
   .intro__passer {
     top: auto;
     bottom: 2rem;
+  }
+}
+
+/* Téléphone en portrait : pas d'indication « Faites défiler », on récupère sa place
+   (placé en fin de fichier pour passer après les règles du mode séquence) */
+@media (max-width: 767px) and (orientation: portrait) {
+  .intro__scene,
+  .avec-intro .intro__scene {
+    padding-bottom: calc(var(--hauteur-barre-mobile) + 2rem);
   }
 }

@@ -18,7 +18,7 @@
     <meta property="og:title" content="Maison Aura by Caëcilie — Salon de coiffure à Évrecy" />
     <meta property="og:description" content="Le salon qui sublime vos cheveux, pas un genre. Toutes les textures, Head Spa et Métamorphose, près de Caen." />
     <meta property="og:url" content="%URL%" />
-    <meta property="og:image" content="%URL%images/facade.webp" />
+    <meta property="og:image" content="%URL%%IMAGE_PARTAGE%" />
 
     <!-- La photo de façade est chargée en priorité (première image affichée) -->
     <link rel="preload" as="image" type="image/avif" imagesrcset="%PRELOAD_FACADE%" imagesizes="100vw" fetchpriority="high" />
@@ -183,7 +183,7 @@
             </div>
           </li>
           <li class="carte-arche">
-            <div class="photo-a-venir carte-arche__photo" role="img" aria-label="Photo à venir"><span>Photo à venir</span></div>
+            <photo-maison nom="signature-textures" sizes="(min-width: 1024px) 560px, 80vw" classe="carte-arche__photo" a-venir="Photo de coiffure sur cheveux bouclés à venir"></photo-maison>
             <div class="carte-arche__corps">
               <h3>Spécialiste bouclés &amp; crépus</h3>
               <p>Une expertise rare dans la région : des coiffeuses formées aux ondulés, bouclés, frisés et crépus.</p>
@@ -195,7 +195,7 @@
             </div>
           </li>
           <li class="carte-arche">
-            <div class="photo-a-venir carte-arche__photo" role="img" aria-label="Photo à venir"><span>Photo à venir</span></div>
+            <photo-maison nom="signature-colorimetrie" sizes="(min-width: 1024px) 560px, 80vw" classe="carte-arche__photo" a-venir="Photo de colorimétrie à venir"></photo-maison>
             <div class="carte-arche__corps">
               <h3>Colorimétrie Signature</h3>
               <p>Trouver les couleurs qui vous mettent en lumière, pour vos cheveux comme pour votre style.</p>
@@ -321,9 +321,15 @@
       <!-- ============ 9. AVIS ============ -->
       <section class="section avis" id="avis" aria-labelledby="avis-titre">
         <div class="conteneur avis__cadre">
-          <h2 id="avis-titre" class="avis__note"><span data-texte="note"></span>&nbsp;<span aria-hidden="true">★</span><span class="visuellement-cache"> sur 5</span> <span class="avis__source">sur Planity</span></h2>
-          <p>La note donnée par nos client·es sur Planity.</p>
-          <a class="bouton bouton--contour" data-lien="planity">Lire les avis sur Planity</a>
+          <div class="avis__bandeau">
+            <h2 id="avis-titre" class="avis__note"><span data-texte="note"></span>&nbsp;<span aria-hidden="true">★</span><span class="visuellement-cache"> sur 5</span></h2>
+            <div class="avis__details">
+              <p class="avis__etoiles" aria-hidden="true">★★★★★</p>
+              <p class="avis__source">sur Planity · <span data-texte="nombre-avis"></span></p>
+              <p class="avis__phrase">La note donnée par nos client·es.</p>
+            </div>
+            <a class="bouton bouton--contour avis__bouton" data-lien="planity">Lire les avis sur Planity</a>
+          </div>
           <ul class="avis__liste" id="liste-avis" hidden><!-- vrais avis uniquement, voir salon.js --></ul>
         </div>
       </section>

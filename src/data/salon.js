@@ -25,8 +25,7 @@ export const salon = {
   // Lien de réservation principal (utilisé quand une prestation n'a pas son propre lien)
   planityBase: 'https://www.planity.com/maison-aura-14210-evrecy',
 
-  // Note relevée sur Planity le 8 décembre 2026.
-  // On affiche « 5,0 ★ sur Planity » sans le nombre d'avis (on ne peut pas le tenir à jour automatiquement).
+  // Note et nombre d'avis relevés sur Planity le 8 décembre 2026 (à remettre à jour de temps en temps).
   notePlanity: {
     note: '5,0',
     nombreAvis: 94,
@@ -46,6 +45,7 @@ export const salon = {
   ],
 
   // Équipe : prénoms uniquement. Bios et photos À COMPLÉTER après le rendez-vous au salon.
+  // Photos : déposer public/images/equipe-<prénom sans accent>.jpg (ex. equipe-caecilie.jpg), rien d'autre à changer.
   equipe: [
     { prenom: 'Caëcilie', role: 'Fondatrice', bio: '', photo: null },
     { prenom: 'Nathalie', role: '', bio: '', photo: null },
@@ -54,9 +54,10 @@ export const salon = {
     { prenom: 'Zélia', role: '', bio: '', photo: null },
   ],
 
-  // Avis clientes : UNIQUEMENT de vrais avis, recopiés avec accord.
-  // Tant que la liste est vide, le carrousel d'avis ne s'affiche pas.
-  // Format : { prenom: 'Prénom', texte: '…', date: '2026-12-01' }
+  // Avis client·es : UNIQUEMENT de vrais avis, recopiés depuis Planity avec l'accord du salon.
+  // Tant que la liste est vide, seuls la note et le bouton s'affichent.
+  // Format : { prenom: 'Prénom', texte: 'extrait de 200 caractères maximum', date: '2026-12-01' }
+  // Les 3 premiers sont affichés.
   avis: [],
 
   // Professionnelles indépendantes sous le même toit — À CONFIRMER samedi.
